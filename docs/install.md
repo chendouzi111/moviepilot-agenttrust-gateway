@@ -39,7 +39,7 @@
 
 ## 5. 小程序端
 
-- 使用 `mp-miniapp-direct` 工作副本（仓库 `moviepilot-agent-miniapp`，MP小程序直连版）。
+- 使用本系列仓库 `moviepilot-agent-miniapp`（MP小程序直连版）。
 - `utils/config.js`：`baseUrl` 填 `https://mp.example.com`；`pluginId` 可填 `AgentTrustGateway`（或保持 `AgentTrust`，小程序自动回退识别）。
 - 微信公众平台 request 合法域名加入该 HTTPS 域名；上传并设为体验版/正式版。
 
