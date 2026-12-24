@@ -1,0 +1,83 @@
+{
+  "name": "鲨鱼PT",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 0,
+      "name": "User",
+      "privilege": ""
+    },
+    {
+      "id": 1,
+      "name": "Power User",
+      "privilege": "请求续种；查看NFO文档；发送邀请；查看排行榜；删除自己的字幕；发布种子；购买邀请；允许个性条。",
+      "interval": "P5W",
+      "downloaded": "30GB",
+      "ratio": 1,
+      "seedingBonus": 100000
+    },
+    {
+      "id": 2,
+      "name": "Elite User",
+      "privilege": "",
+      "interval": "P13W",
+      "downloaded": "60GB",
+      "ratio": 1,
+      "seedingBonus": 300000
+    },
+    {
+      "id": 3,
+      "name": "Crazy User",
+      "privilege": "查看特别区种子。",
+      "interval": "P18W",
+      "downloaded": "90GB",
+      "ratio": 1,
+      "seedingBonus": 600000
+    },
+    {
+      "id": 4,
+      "name": "Insane User",
+      "privilege": "",
+      "interval": "P43W",
+      "downloaded": "120GB",
+      "ratio": 1,
+      "seedingBonus": 1000000
+    },
+    {
+      "id": 5,
+      "name": "Veteran User",
+      "privilege": "查看历史记录。",
+      "interval": "P65W",
+      "downloaded": "150GB",
+      "ratio": 1,
+      "seedingBonus": 1500000
+    },
+    {
+      "id": 6,
+      "name": "Extreme User",
+      "privilege": "更新外部信息。",
+      "interval": "P90W",
+      "downloaded": "180GB",
+      "ratio": 1,
+      "seedingBonus": 2100000
+    },
+    {
+      "id": 7,
+      "name": "Ultimate User",
+      "privilege": "查看种子结构。",
+      "interval": "P120W",
+      "downloaded": "210GB",
+      "ratio": 1,
+      "seedingBonus": 2800000
+    },
+    {
+      "id": 8,
+      "name": "Nexus Master",
+      "privilege": "",
+      "interval": "P155W",
+      "downloaded": "240GB",
+      "ratio": 1,
+      "seedingBonus": 3600000
+    }
+  ]
+}

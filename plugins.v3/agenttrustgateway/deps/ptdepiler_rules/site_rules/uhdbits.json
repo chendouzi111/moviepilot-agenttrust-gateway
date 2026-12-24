@@ -1,0 +1,59 @@
+{
+  "name": "UHDBits",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Peasant"
+    },
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "Access to Top 10; Can create and edit Wiki pages.",
+      "interval": "P1W",
+      "ratio": 0.7
+    },
+    {
+      "id": 2,
+      "name": "Power",
+      "privilege": "Ability to make New Requests; Enable Users online and Users on IRC on front page; Access to full Staff page.",
+      "interval": "P4W",
+      "downloaded": "100GB",
+      "ratio": 1.5,
+      "snatches": 20
+    },
+    {
+      "id": 3,
+      "name": "Extreme",
+      "privilege": "Access to the Invite Forum.",
+      "interval": "P8W",
+      "downloaded": "300GB",
+      "ratio": 2,
+      "snatches": 60
+    },
+    {
+      "id": 4,
+      "name": "Elite",
+      "interval": "P16W",
+      "downloaded": "900GB",
+      "ratio": 2.5,
+      "snatches": 180
+    },
+    {
+      "id": 5,
+      "name": "Guru",
+      "interval": "P32W",
+      "downloaded": "2700GB",
+      "ratio": 3,
+      "snatches": 540
+    },
+    {
+      "id": 6,
+      "name": "Master",
+      "interval": "P64W",
+      "downloaded": "8100GB",
+      "ratio": 3.5,
+      "snatches": 1620
+    }
+  ]
+}

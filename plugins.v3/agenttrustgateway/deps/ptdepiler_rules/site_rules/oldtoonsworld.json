@@ -1,0 +1,76 @@
+{
+  "name": "OldToonsWorld",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "无限下载槽 上传种子",
+      "ratio": 0.4
+    },
+    {
+      "id": 2,
+      "name": "PowerUser",
+      "privilege": "无限下载槽 上传种子 发送邀请",
+      "interval": "P1M",
+      "uploaded": "1TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 3,
+      "name": "SuperUser",
+      "privilege": "无限下载槽 上传种子 发送邀请",
+      "interval": "P2M",
+      "uploaded": "5TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 4,
+      "name": "ExtremeUser",
+      "privilege": "无限下载槽 直接发布种子 发送邀请",
+      "interval": "P3M",
+      "uploaded": "20TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 5,
+      "name": "InsaneUser",
+      "privilege": "无限下载槽 直接发布种子 发送邀请",
+      "interval": "P6M",
+      "uploaded": "50TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 6,
+      "name": "Veteran",
+      "privilege": "无限下载槽 直接发布种子 站免 发送邀请",
+      "interval": "P12M",
+      "uploaded": "100TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 7,
+      "name": "Seeder",
+      "privilege": "无限下载槽 直接发布种子 免疫HR 发送邀请",
+      "interval": "P1M",
+      "ratio": 0.4,
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P1M"
+    },
+    {
+      "id": 8,
+      "name": "Archivist",
+      "privilege": "无限下载槽 直接发布种子 站免 免疫HR 发送邀请",
+      "interval": "P3M",
+      "ratio": 0.4,
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P2M"
+    },
+    {
+      "id": 9,
+      "name": "VIP",
+      "groupType": "vip",
+      "privilege": "无限下载槽 直接发布种子 站免 双倍上传 免疫HR 发送邀请"
+    }
+  ]
+}

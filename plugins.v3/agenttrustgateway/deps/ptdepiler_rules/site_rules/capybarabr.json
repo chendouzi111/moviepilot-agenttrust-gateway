@@ -1,0 +1,89 @@
+{
+  "name": "CapybaraBR",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Lesma",
+      "privilege": "0下载槽 上传种子"
+    },
+    {
+      "id": 2,
+      "name": "Capivarinha",
+      "privilege": "5下载槽 上传种子",
+      "ratio": 1
+    },
+    {
+      "id": 3,
+      "name": "Arara",
+      "privilege": "25下载槽 上传种子 发送邀请",
+      "interval": "P1M",
+      "uploaded": "1TiB",
+      "ratio": 1,
+      "averageSeedingTime": "P3D"
+    },
+    {
+      "id": 4,
+      "name": "Mico-Leao",
+      "privilege": "25下载槽 上传种子 发送邀请",
+      "interval": "P3M",
+      "uploaded": "5TiB",
+      "ratio": 1,
+      "averageSeedingTime": "P1W"
+    },
+    {
+      "id": 5,
+      "name": "Onça",
+      "privilege": "25下载槽 上传种子 发送邀请",
+      "interval": "P6M",
+      "uploaded": "25TiB",
+      "ratio": 1,
+      "averageSeedingTime": "P2W6D"
+    },
+    {
+      "id": 6,
+      "name": "Tatu",
+      "privilege": "25下载槽 上传种子 发送邀请",
+      "interval": "P9M",
+      "uploaded": "50TiB",
+      "ratio": 1,
+      "averageSeedingTime": "P1M"
+    },
+    {
+      "id": 7,
+      "name": "Caramelo",
+      "privilege": "30下载槽 上传种子 发送邀请",
+      "interval": "P12M",
+      "uploaded": "70TiB",
+      "ratio": 1,
+      "averageSeedingTime": "P2M"
+    },
+    {
+      "id": 8,
+      "name": "Lobo-Guara",
+      "privilege": "30下载槽 上传种子 发送邀请 双倍计算上传量",
+      "interval": "P1Y5M",
+      "uploaded": "100TiB",
+      "ratio": 1,
+      "averageSeedingTime": "P3M"
+    },
+    {
+      "id": 9,
+      "name": "Capivara-Master",
+      "privilege": "50下载槽 上传种子 发送邀请 双倍计算上传量",
+      "interval": "P1Y11M",
+      "uploaded": "200TiB",
+      "ratio": 1,
+      "averageSeedingTime": "P6M"
+    },
+    {
+      "id": 10,
+      "name": "Tartaruga",
+      "groupType": "user",
+      "privilege": "不限下载槽 上传种子 发送邀请 不计算下载量 双倍计算上传量",
+      "interval": "P3M",
+      "ratio": 1,
+      "seedingSize": "20TiB"
+    }
+  ]
+}

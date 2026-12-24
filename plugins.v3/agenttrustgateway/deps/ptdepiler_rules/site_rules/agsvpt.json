@@ -1,0 +1,110 @@
+{
+  "name": "AGSVPT",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "User",
+      "privilege": "新用户的默认级别。只能在每周六中午12点至每周日晚上11点59分发布种子。"
+    },
+    {
+      "id": 1,
+      "name": "Power User",
+      "nameAka": [
+        "北冰珍珠熊"
+      ],
+      "privilege": "可以进入银行贷款",
+      "downloaded": "50GB",
+      "ratio": 1.05,
+      "seedingBonus": 40000
+    },
+    {
+      "id": 2,
+      "name": "Elite User",
+      "nameAka": [
+        "深渊蔚蓝熊"
+      ],
+      "privilege": "可以得到一个邀请名额；Elite User及以上用户封存账号后不会被删除。  ",
+      "interval": "P8W",
+      "downloaded": "120GB",
+      "ratio": 1.55,
+      "seedingBonus": 80000
+    },
+    {
+      "id": 3,
+      "name": "Crazy User",
+      "nameAka": [
+        "翡翠森林熊"
+      ],
+      "privilege": "可以在做种/下载/发布的时候选择匿名模式。",
+      "interval": "P12W",
+      "downloaded": "300GB",
+      "ratio": 2.05,
+      "seedingBonus": 150000
+    },
+    {
+      "id": 4,
+      "name": "Insane User",
+      "nameAka": [
+        "神秘紫晶熊"
+      ],
+      "privilege": "查看普通日志",
+      "interval": "P20W",
+      "downloaded": "500GB",
+      "ratio": 2.55,
+      "seedingBonus": 400000
+    },
+    {
+      "id": 5,
+      "name": "Veteran User",
+      "nameAka": [
+        "寒冰白金熊"
+      ],
+      "isKept": true,
+      "privilege": "永远保留账号；查看其它用户的评论、帖子历史",
+      "interval": "P28W",
+      "downloaded": "750GB",
+      "ratio": 4.05,
+      "seedingBonus": 800000
+    },
+    {
+      "id": 6,
+      "name": "Extreme User",
+      "nameAka": [
+        "皇家金辉熊"
+      ],
+      "isKept": true,
+      "privilege": "可以更新过期的外部信息；可以查看Extreme User论坛。  ",
+      "interval": "P40W",
+      "downloaded": "1TB",
+      "ratio": 5.05,
+      "seedingBonus": 1400000
+    },
+    {
+      "id": 7,
+      "name": "Ultimate User",
+      "nameAka": [
+        "永恒铂金熊"
+      ],
+      "isKept": true,
+      "privilege": "首次升级至此等级的用户将获得2个邀请名额。",
+      "interval": "P52W",
+      "downloaded": "1.5TB",
+      "ratio": 6.05,
+      "seedingBonus": 2200000
+    },
+    {
+      "id": 8,
+      "name": "Nexus Master",
+      "nameAka": [
+        "钻石之冠北极熊"
+      ],
+      "isKept": true,
+      "privilege": "首次升级至此等级的用户将获得2个邀请名额。",
+      "interval": "P70W",
+      "downloaded": "3TB",
+      "ratio": 7.05,
+      "seedingBonus": 3200000
+    }
+  ]
+}

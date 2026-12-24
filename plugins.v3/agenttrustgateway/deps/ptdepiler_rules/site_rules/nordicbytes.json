@@ -1,0 +1,68 @@
+{
+  "name": "NordicBytes",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Noob",
+      "privilege": "受限用户，无法访问论坛、聊天和评论。"
+    },
+    {
+      "id": 2,
+      "name": "Beginner",
+      "privilege": "发送邀请",
+      "uploaded": "50GiB"
+    },
+    {
+      "id": 3,
+      "name": "Explorer",
+      "privilege": "发送邀请",
+      "interval": "P30D",
+      "uploaded": "500GiB"
+    },
+    {
+      "id": 4,
+      "name": "Contributor",
+      "privilege": "发送邀请",
+      "interval": "P60D",
+      "uploaded": "1TiB"
+    },
+    {
+      "id": 5,
+      "name": "Pirate",
+      "privilege": "发送邀请",
+      "interval": "P90D",
+      "uploaded": "5TiB"
+    },
+    {
+      "id": 6,
+      "name": "Veteran",
+      "privilege": "发送邀请",
+      "interval": "P180D",
+      "uploaded": "10TiB"
+    },
+    {
+      "id": 7,
+      "name": "Guru",
+      "privilege": "发送邀请",
+      "interval": "P365D",
+      "uploaded": "50TiB"
+    },
+    {
+      "id": 8,
+      "name": "Legend",
+      "privilege": "发送邀请",
+      "interval": "P730D",
+      "uploaded": "100TiB"
+    },
+    {
+      "id": 9,
+      "name": "Archivist",
+      "groupType": "user",
+      "privilege": "发送邀请 免疫HR 全局免费",
+      "interval": "P90D",
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P60D"
+    }
+  ]
+}

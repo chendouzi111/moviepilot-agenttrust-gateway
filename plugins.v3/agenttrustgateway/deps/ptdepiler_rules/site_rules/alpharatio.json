@@ -1,0 +1,105 @@
+{
+  "name": "AlphaRatio",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Mortal"
+    },
+    {
+      "id": 2,
+      "name": "Philosopher",
+      "privilege": "Mortal privileges plus can invite users, upload torrents, and submit requests.",
+      "interval": "P4W",
+      "uploaded": "80GB",
+      "seedingBonus": 60000
+    },
+    {
+      "id": 3,
+      "name": "Gladiator",
+      "privilege": "Philosopher privileges plus can use bookmarks and view top ten user/torrent stats.",
+      "interval": "P8W",
+      "uploaded": "260GB",
+      "seedingBonus": 120000
+    },
+    {
+      "id": 4,
+      "name": "Giant",
+      "privilege": "Gladiator privileges plus can create polls in the forum.",
+      "interval": "P12W",
+      "uploaded": "600GB",
+      "seedingBonus": 360000
+    },
+    {
+      "id": 5,
+      "name": "Centaur",
+      "privilege": "Giant privileges.",
+      "interval": "P18W",
+      "uploaded": "1.6TB",
+      "seedingBonus": 720000
+    },
+    {
+      "id": 6,
+      "name": "Sphinx",
+      "privilege": "Centaur privileges plus access to the Invite Forum.",
+      "interval": "P26W",
+      "uploaded": "3.2TB",
+      "seedingBonus": 1440000
+    },
+    {
+      "id": 7,
+      "name": "Harpy",
+      "privilege": "Sphinx privileges.",
+      "interval": "P38W",
+      "uploaded": "6TB",
+      "seedingBonus": 1920000
+    },
+    {
+      "id": 8,
+      "name": "Satyr",
+      "privilege": "Harpy privileges plus exemption from hit and runs and can see other users' active torrents.",
+      "interval": "P60W",
+      "uploaded": "12TB",
+      "seedingBonus": 2400000
+    },
+    {
+      "id": 9,
+      "name": "Adonis",
+      "privilege": "Harpy privileges plus exemption from hit and runs and can see other users' active torrents.",
+      "interval": "P60W",
+      "uploaded": "12TB",
+      "seedingBonus": 2000000
+    },
+    {
+      "id": 10,
+      "name": "Cyclops",
+      "privilege": "Satyr privileges.",
+      "interval": "P90W",
+      "uploaded": "18TB",
+      "seedingBonus": 4800000
+    },
+    {
+      "id": 11,
+      "name": "Chimera",
+      "privilege": "Satyr privileges.",
+      "interval": "P90W",
+      "uploaded": "18TB",
+      "seedingBonus": 4000000
+    },
+    {
+      "id": 12,
+      "name": "Deity",
+      "groupType": "vip",
+      "privilege": "Given by Staff at their discretion. Same as Satyr privileges plus can send invites even when invites are closed."
+    },
+    {
+      "id": 13,
+      "name": "Spartan",
+      "groupType": "vip",
+      "privilege": "Same as Deity privileges.",
+      "interval": "P120W",
+      "uploaded": "10TB",
+      "seedingBonus": 6200000
+    }
+  ]
+}

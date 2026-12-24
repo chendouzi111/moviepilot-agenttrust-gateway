@@ -1,0 +1,47 @@
+{
+  "name": "ClearJAV",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 3,
+      "name": "User",
+      "privilege": "基础用户权限"
+    },
+    {
+      "id": 11,
+      "name": "PowerUser",
+      "interval": "P30D",
+      "uploaded": "1TB",
+      "ratio": 0.4
+    },
+    {
+      "id": 12,
+      "name": "SuperUser",
+      "interval": "P60D",
+      "uploaded": "5TB",
+      "ratio": 0.4
+    },
+    {
+      "id": 13,
+      "name": "ExtremeUser",
+      "interval": "P90D",
+      "uploaded": "20TB",
+      "ratio": 0.4
+    },
+    {
+      "id": 14,
+      "name": "InsaneUser",
+      "interval": "P180D",
+      "uploaded": "50TB",
+      "ratio": 0.4
+    },
+    {
+      "id": 17,
+      "name": "Seeder",
+      "interval": "P30D",
+      "ratio": 0.4,
+      "seedingSize": "5TB",
+      "averageSeedingTime": "P30D"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "Orpheus",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "None. Standard class for all new members"
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "privilege": "Must remain active per the Account Inactivity policy",
+      "interval": "P1W",
+      "uploaded": "10GB",
+      "ratio": 0.7,
+      "uploads": 5
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "isKept": true,
+      "privilege": "Immune to inactivity pruning;Torrent Notification system;Collage Creation (other than Personal) privileges;Access the Power User forums and IRC channels.",
+      "interval": "P2W",
+      "uploaded": "25GB",
+      "ratio": 1.05,
+      "uploads": 5
+    },
+    {
+      "id": 4,
+      "name": "Elite",
+      "isKept": true,
+      "privilege": "ame as lower classes, plus can access the Invitations and Elite forums and IRC channels. Can edit torrents. Able to rename their personal collages.",
+      "interval": "P4W",
+      "uploaded": "100GB",
+      "ratio": 1.05,
+      "uploads": 50
+    },
+    {
+      "id": 5,
+      "name": "Torrent Master",
+      "isKept": true,
+      "privilege": "Same as lower classes, plus can access TM forums and IRC channels. Can request their own custom title.",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 1.05,
+      "uploads": 500
+    },
+    {
+      "id": 6,
+      "name": "Power Torrent Master",
+      "nameAka": [
+        "Power TM"
+      ],
+      "isKept": true,
+      "privilege": "Same as lower classes",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 7,
+      "name": "Elite Torrent Master",
+      "nameAka": [
+        "Elite TM"
+      ],
+      "isKept": true,
+      "privilege": "Same as lower classes, plus can access ETM forums and IRC channels. Gets unlimited invites. Can edit Missing Lineage flag on torrents",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 1.05,
+      "perfectFlacs": 500
+    },
+    {
+      "id": 8,
+      "name": "Ultimate Torrent Master",
+      "nameAka": [
+        "Ultimate TM"
+      ],
+      "isKept": true,
+      "privilege": "Can view search past page 20",
+      "interval": "P8W",
+      "uploaded": "2048GB",
+      "ratio": 1.05,
+      "perfectFlacs": 2000
+    }
+  ]
+}

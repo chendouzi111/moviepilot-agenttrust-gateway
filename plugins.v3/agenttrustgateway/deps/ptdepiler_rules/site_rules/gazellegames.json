@@ -1,0 +1,50 @@
+{
+  "name": "GazelleGames",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Amateur"
+    },
+    {
+      "id": 2,
+      "name": "Gamer",
+      "privilege": "Can send invites",
+      "seedingBonus": 600
+    },
+    {
+      "id": 3,
+      "name": "Pro Gamer",
+      "isKept": true,
+      "privilege": "Access to the Pro Gamers forum and Invites forum; Immunity from inactivity pruning",
+      "seedingBonus": 1200
+    },
+    {
+      "id": 4,
+      "name": "Elite Gamer",
+      "isKept": true,
+      "privilege": "Edit any torrent; Immunity from Hit 'n' Runs",
+      "seedingBonus": 2100
+    },
+    {
+      "id": 5,
+      "name": "Legendary Gamer",
+      "isKept": true,
+      "privilege": "Access to the Legendary Gamer Invites forum",
+      "seedingBonus": 3000
+    },
+    {
+      "id": 6,
+      "name": "Master Gamer",
+      "isKept": true,
+      "seedingBonus": 4200
+    },
+    {
+      "id": 7,
+      "name": "Gaming God",
+      "isKept": true,
+      "privilege": "Can send unlimited Invites",
+      "seedingBonus": 6000
+    }
+  ]
+}

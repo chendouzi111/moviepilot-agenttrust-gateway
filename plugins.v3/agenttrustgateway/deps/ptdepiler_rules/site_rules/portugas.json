@@ -1,0 +1,44 @@
+{
+  "name": "Portugas",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Mouro",
+      "privilege": "3下载槽",
+      "ratio": 0.4
+    },
+    {
+      "id": 2,
+      "name": "Hispanus",
+      "privilege": "5下载槽 发送邀请",
+      "interval": "P3M",
+      "uploaded": "250GiB",
+      "ratio": 1.25
+    },
+    {
+      "id": 3,
+      "name": "Lusitanus",
+      "privilege": "10下载槽 发送邀请",
+      "interval": "P6M",
+      "uploaded": "1TiB",
+      "ratio": 1.25
+    },
+    {
+      "id": 4,
+      "name": "Portucale",
+      "privilege": "15下载槽 上传种子 发送邀请",
+      "interval": "P1Y",
+      "uploaded": "5TiB",
+      "ratio": 1.25
+    },
+    {
+      "id": 5,
+      "name": "Portuga",
+      "privilege": "20下载槽 上传种子 发送邀请",
+      "interval": "P1Y",
+      "uploaded": "15TiB",
+      "ratio": 1.25
+    }
+  ]
+}

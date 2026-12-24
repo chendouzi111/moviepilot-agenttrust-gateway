@@ -1,0 +1,22 @@
+{
+  "name": "Cinemageddon",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Power User",
+      "privilege": "Maximum of 8 concurrent downloads",
+      "downloaded": "20GB",
+      "uploaded": "25GB",
+      "ratio": 1.2
+    },
+    {
+      "id": 2,
+      "name": "CG Superfan",
+      "privilege": "Maximum of 12 concurrent downloads",
+      "downloaded": "20GB",
+      "uploaded": "200GB",
+      "ratio": 1.5
+    }
+  ]
+}

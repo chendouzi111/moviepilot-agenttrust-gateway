@@ -1,0 +1,111 @@
+{
+  "name": "家园",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "nameAka": [
+        "临时演员"
+      ],
+      "privilege": "新用户的默认级别。"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "nameAka": [
+        "跑龙套"
+      ],
+      "privilege": "无",
+      "interval": "P5W",
+      "downloaded": "256GB",
+      "ratio": 2,
+      "seedingBonus": 40000
+    },
+    {
+      "id": 3,
+      "name": "Elite User",
+      "nameAka": [
+        "配角"
+      ],
+      "privilege": "无",
+      "interval": "P8W",
+      "downloaded": "386GB",
+      "ratio": 2.5,
+      "seedingBonus": 100000
+    },
+    {
+      "id": 4,
+      "name": "Crazy User",
+      "nameAka": [
+        "主演"
+      ],
+      "privilege": "可以在做种/下载/发布的时候选择匿名模式",
+      "interval": "P12W",
+      "downloaded": "512GB",
+      "ratio": 3,
+      "seedingBonus": 180000
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "nameAka": [
+        "领衔主演"
+      ],
+      "privilege": "无",
+      "interval": "P16W",
+      "downloaded": "768GB",
+      "ratio": 3.5,
+      "seedingBonus": 280000
+    },
+    {
+      "id": 6,
+      "name": "Veteran User",
+      "nameAka": [
+        "明星"
+      ],
+      "privilege": "可以查看其它用户的评论、帖子历史",
+      "interval": "P20W",
+      "downloaded": "1TB",
+      "ratio": 4,
+      "seedingBonus": 400000
+    },
+    {
+      "id": 7,
+      "name": "Extreme User",
+      "nameAka": [
+        "国际大腕"
+      ],
+      "privilege": "得到1个邀请名额，可以更新过期的外部信息；可以查看Extreme User论坛",
+      "interval": "P24W",
+      "downloaded": "2TB",
+      "ratio": 4.5,
+      "seedingBonus": 540000
+    },
+    {
+      "id": 8,
+      "name": "Ultimate User",
+      "nameAka": [
+        "影帝"
+      ],
+      "privilege": "得到1个邀请名额",
+      "interval": "P30W",
+      "downloaded": "8TB",
+      "ratio": 5,
+      "seedingBonus": 700000
+    },
+    {
+      "id": 9,
+      "isKept": true,
+      "name": "Nexus Master",
+      "nameAka": [
+        "终身影帝"
+      ],
+      "privilege": "得到1个邀请名额，账号永久保留",
+      "interval": "P36W",
+      "downloaded": "10TB",
+      "ratio": 10,
+      "seedingBonus": 1000000
+    }
+  ]
+}

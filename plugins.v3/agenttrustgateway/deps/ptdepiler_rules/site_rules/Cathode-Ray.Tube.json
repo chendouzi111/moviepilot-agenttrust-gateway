@@ -1,0 +1,59 @@
+{
+  "name": "Cathode-Ray.Tube",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Nostalgic Newcomer",
+      "privilege": "Torrent download limit set to 6 torrents per hour."
+    },
+    {
+      "id": 2,
+      "name": "Retro Rookie",
+      "privilege": "Access to Top10 Stats. Can send CRT Invites. Can create Collages. Torrent download limit set to 12 torrents per hour.",
+      "interval": "P4W",
+      "uploaded": "100GiB",
+      "ratio": 1,
+      "posts": 1
+    },
+    {
+      "id": 3,
+      "name": "Classics Collector",
+      "privilege": "Access to Tracker Discussion forum. Torrent download limit set to 24 torrents per hour.",
+      "interval": "P8W",
+      "uploaded": "1TiB",
+      "ratio": 1.25,
+      "posts": 10
+    },
+    {
+      "id": 4,
+      "name": "Analog Ace",
+      "privilege": "Access to Invite forums. Torrent download limit set to 36 torrents per hour.",
+      "interval": "P16W",
+      "uploaded": "5TiB",
+      "ratio": 1.5,
+      "uploads": 5,
+      "posts": 20
+    },
+    {
+      "id": 5,
+      "name": "Monochrome Master",
+      "privilege": "Can post in the \"Looking For...\" Invite forum. Torrent download limit set to 48 torrents per hour.",
+      "interval": "P32W",
+      "uploaded": "15TiB",
+      "ratio": 2,
+      "uploads": 15,
+      "posts": 30
+    },
+    {
+      "id": 6,
+      "name": "Vintage Virtuoso",
+      "privilege": "Torrent download limit set to 60 torrents per hour.",
+      "interval": "P64W",
+      "uploaded": "25TiB",
+      "ratio": 2.5,
+      "uploads": 25,
+      "posts": 50
+    }
+  ]
+}

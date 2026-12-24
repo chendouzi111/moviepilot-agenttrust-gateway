@@ -1,0 +1,154 @@
+{
+  "name": "SugoiMusic",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "Default class; SugoiMusic ;) ; Can access basic Top 10",
+      "uploaded": "0B",
+      "ratio": 0,
+      "bonus": 0,
+      "uploads": 0
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "privilege": "Top 10 filters; Make requests; Use torrent notifications system",
+      "uploaded": "0B",
+      "ratio": 0,
+      "bonus": 1000,
+      "uploads": 0
+    },
+    {
+      "id": 3,
+      "name": "Merit",
+      "isKept": true,
+      "privilege": "Comment in Suggestions forum; Inactivity-pruning disabled",
+      "uploaded": "0B",
+      "ratio": 0,
+      "bonus": 2500,
+      "uploads": 5
+    },
+    {
+      "id": 4,
+      "name": "Power User",
+      "isKept": true,
+      "privilege": "Power User Forum; Batch download torrents; Collage subscriptions; Edit artist/group info; Make new suggestions",
+      "uploaded": "1GB",
+      "ratio": 0,
+      "bonus": 5000,
+      "uploads": 25
+    },
+    {
+      "id": 5,
+      "name": "Extreme User",
+      "isKept": true,
+      "privilege": "1 Personal collage; Submit 1 login background; Add/delete own screenshots",
+      "uploaded": "5GB",
+      "ratio": 0,
+      "bonus": 25000,
+      "uploads": 50
+    },
+    {
+      "id": 6,
+      "name": "Pro User",
+      "isKept": true,
+      "privilege": "Invite forum; 2 Personal collages; Comment on suggestions/bugs forums",
+      "uploaded": "20GB",
+      "ratio": 0,
+      "bonus": 100000,
+      "uploads": 200
+    },
+    {
+      "id": 7,
+      "name": "Commandant",
+      "isKept": true,
+      "privilege": "Search results beyond page 20; 4 Personal collages; Rename own collages",
+      "uploaded": "50GB",
+      "ratio": 0,
+      "bonus": 250000,
+      "uploads": 500
+    },
+    {
+      "id": 8,
+      "name": "Elite",
+      "isKept": true,
+      "privilege": "Elite Forum; 5 Personal collages; Edit any torrent; Add artists to groups",
+      "uploaded": "200GB",
+      "ratio": 0,
+      "bonus": 500000,
+      "uploads": 1000
+    },
+    {
+      "id": 9,
+      "name": "Senior Elite",
+      "isKept": true,
+      "privilege": "Create polls; Delete tags",
+      "uploaded": "300GB",
+      "ratio": 0,
+      "bonus": 750000,
+      "uploads": 2000
+    },
+    {
+      "id": 10,
+      "name": "Patriarch / Matriarch",
+      "isKept": true,
+      "privilege": "6 Personal collages; Create a forum (with staff approval of topic)",
+      "uploaded": "500GB",
+      "ratio": 0,
+      "bonus": 1500000,
+      "uploads": 3000
+    },
+    {
+      "id": 11,
+      "name": "Torrent Master",
+      "isKept": true,
+      "privilege": "Torrent Master forum; 7 Personal collages; Project Team invite; Forum double post",
+      "uploaded": "2TB",
+      "ratio": 0,
+      "bonus": 3000000,
+      "uploads": 5000
+    },
+    {
+      "id": 12,
+      "name": "Senior Torrent Master",
+      "isKept": true,
+      "privilege": "8 Personal collages; Submit a contest",
+      "uploaded": "3TB",
+      "ratio": 0,
+      "bonus": 5000000,
+      "uploads": 7500
+    },
+    {
+      "id": 13,
+      "name": "Elite Torrent Master",
+      "isKept": true,
+      "privilege": "9 Personal collages; Request debug info; JPS Blue horse badge",
+      "uploaded": "5TB",
+      "ratio": 0,
+      "bonus": 10000000,
+      "uploads": 10000
+    },
+    {
+      "id": 14,
+      "name": "Overlord / Dame",
+      "isKept": true,
+      "privilege": "Unlimited collages & invites; Custom badge; Create multiple forums",
+      "uploaded": "10TB",
+      "ratio": 0,
+      "bonus": 15000000,
+      "uploads": 15000
+    },
+    {
+      "id": 15,
+      "name": "Torrent God / Goddess",
+      "isKept": true,
+      "privilege": "Custom forum header colour; Personal class name; Secret perks",
+      "uploaded": "50TB",
+      "ratio": 0,
+      "bonus": 50000000,
+      "uploads": 20000
+    }
+  ]
+}

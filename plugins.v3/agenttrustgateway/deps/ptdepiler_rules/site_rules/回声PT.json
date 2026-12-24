@@ -1,0 +1,78 @@
+{
+  "name": "回声PT",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 1,
+      "name": "(回音者) 𝑷𝒐𝒘𝒆𝒓 𝑼𝒔𝒆𝒓",
+      "privilege": "得到一个邀请名额",
+      "interval": "P1W",
+      "downloaded": "10GB",
+      "ratio": 1.1,
+      "seedingBonus": 40000
+    },
+    {
+      "id": 2,
+      "name": "(共鸣者) 𝑹𝒆𝒔𝒐𝒏𝒂𝒏𝒄𝒆",
+      "privilege": "",
+      "interval": "P1W",
+      "downloaded": "120GB",
+      "ratio": 1.55,
+      "seedingBonus": 80000
+    },
+    {
+      "id": 3,
+      "name": "(和谐者) 𝑯𝒂𝒓𝒎𝒐𝒏𝒚",
+      "privilege": "得到两个邀请名额",
+      "interval": "P4W",
+      "downloaded": "300GB",
+      "ratio": 2.05,
+      "seedingBonus": 150000
+    },
+    {
+      "id": 4,
+      "name": "(回荡者) ʀᴇᴠᴇʀʙᴇʀᴀᴛɪᴏɴ",
+      "privilege": "",
+      "interval": "P25W",
+      "downloaded": "500GB",
+      "ratio": 2.55,
+      "seedingBonus": 250000
+    },
+    {
+      "id": 5,
+      "name": "(雷鸣者) ᴛʜᴜɴᴅᴇʀ",
+      "privilege": "得到三个邀请名额",
+      "interval": "P40W",
+      "downloaded": "750GB",
+      "ratio": 3.05,
+      "seedingBonus": 400000
+    },
+    {
+      "id": 6,
+      "name": "(巅峰者) Ⱥᵽɇx",
+      "privilege": "",
+      "interval": "P60W",
+      "downloaded": "1024GB",
+      "ratio": 3.55,
+      "seedingBonus": 600000
+    },
+    {
+      "id": 7,
+      "name": "(传承者) ʟᴇɢᴀᴄy",
+      "privilege": "得到五个邀请名额",
+      "interval": "P80W",
+      "downloaded": "1536GB",
+      "ratio": 4.05,
+      "seedingBonus": 800000
+    },
+    {
+      "id": 8,
+      "name": "(永恒者) 𝕰𝖙𝖊𝖗𝖓𝖎𝖙𝖞",
+      "privilege": "得到十个邀请名额",
+      "interval": "P100W",
+      "downloaded": "3072GB",
+      "ratio": 4.55,
+      "seedingBonus": 1000000
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "name": "Blutopia",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "2下载槽"
+    },
+    {
+      "id": 2,
+      "name": "BluUser",
+      "privilege": "5下载槽",
+      "interval": "P1M",
+      "uploaded": "1TiB"
+    },
+    {
+      "id": 3,
+      "name": "BluMaster",
+      "privilege": "10下载槽 发送邀请",
+      "interval": "P2M",
+      "uploaded": "5TiB"
+    },
+    {
+      "id": 4,
+      "name": "BluExtremist",
+      "privilege": "自动通过候选 访问邀请区 15下载槽 发送邀请",
+      "interval": "P3M",
+      "uploaded": "20TiB"
+    },
+    {
+      "id": 5,
+      "name": "BluLegend",
+      "privilege": "自动通过候选 访问邀请区 20下载槽 发送邀请",
+      "interval": "P6M",
+      "uploaded": "50TiB"
+    },
+    {
+      "id": 6,
+      "name": "Blutopian",
+      "privilege": "自动通过候选 访问邀请区 免疫HR 不计算下载量 25下载槽 发送邀请",
+      "interval": "P12M",
+      "uploaded": "100TiB"
+    },
+    {
+      "id": 7,
+      "name": "BluSeeder",
+      "groupType": "user",
+      "privilege": "自动通过候选 访问邀请区 免疫HR 15下载槽 发送邀请",
+      "interval": "P1M",
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P30D"
+    },
+    {
+      "id": 8,
+      "name": "BluCollector",
+      "privilege": "自动通过候选 访问邀请区 免疫HR 不计算下载量 20下载槽 发送邀请",
+      "interval": "P3M",
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P60D"
+    },
+    {
+      "id": 9,
+      "name": "BluArchivist",
+      "privilege": "自动通过候选 访问邀请区 免疫HR 不计算下载量 双倍计算上传量 25下载槽 发送邀请",
+      "interval": "P3M",
+      "seedingSize": "20TiB",
+      "averageSeedingTime": "P90D"
+    }
+  ]
+}

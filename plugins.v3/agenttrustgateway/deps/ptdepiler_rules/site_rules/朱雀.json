@@ -1,0 +1,67 @@
+{
+  "name": "朱雀",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "筑基",
+      "privilege": "入站初始等级"
+    },
+    {
+      "id": 2,
+      "name": "结丹",
+      "privilege": "无",
+      "interval": "P5W",
+      "downloaded": "10GiB",
+      "ratio": 2
+    },
+    {
+      "id": 3,
+      "name": "元婴",
+      "privilege": "无",
+      "interval": "P10W",
+      "downloaded": "25GiB",
+      "ratio": 2
+    },
+    {
+      "id": 4,
+      "name": "出窍",
+      "privilege": "无",
+      "interval": "P15W",
+      "downloaded": "50GiB",
+      "ratio": 2
+    },
+    {
+      "id": 5,
+      "name": "炼虚",
+      "privilege": "无",
+      "interval": "P20W",
+      "downloaded": "100GiB",
+      "ratio": 2
+    },
+    {
+      "id": 6,
+      "name": "合体",
+      "privilege": "无",
+      "interval": "P25W",
+      "downloaded": "200GiB",
+      "ratio": 4
+    },
+    {
+      "id": 7,
+      "name": "大乘",
+      "privilege": "无",
+      "interval": "P30W",
+      "downloaded": "300GiB",
+      "ratio": 6
+    },
+    {
+      "id": 8,
+      "name": "真仙",
+      "privilege": "无",
+      "interval": "P35W",
+      "downloaded": "400GiB",
+      "ratio": 8
+    }
+  ]
+}

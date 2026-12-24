@@ -1,0 +1,33 @@
+{
+  "name": "JPopSuki",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "isKept": true,
+      "privilege": "Can download/upload."
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "isKept": true,
+      "privilege": "Can use invites, notifications, set a forum signature, access the Top 10 and edit the Knowledge base.",
+      "interval": "P1W",
+      "downloaded": "1KB",
+      "uploaded": "10GB",
+      "ratio": 0.7
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "isKept": true,
+      "privilege": "advanced Top 10, can view torrent snatched list, edit torrent's description, original title and release date and access the advanced user search. Receives a new invite once per month (up to a maximum of 10 available invites).",
+      "interval": "P2W",
+      "downloaded": "1KB",
+      "uploaded": "25GB",
+      "ratio": 1.05,
+      "uploads": 5
+    }
+  ]
+}

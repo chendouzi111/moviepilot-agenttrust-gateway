@@ -1,0 +1,84 @@
+{
+  "name": "憨憨",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "憨头憨脑 User",
+      "privilege": "新用户的默认级别"
+    },
+    {
+      "id": 1,
+      "name": "憨声憨气 Power User",
+      "privilege": "访问音乐区、论坛邀请区",
+      "downloaded": "50GB",
+      "ratio": 1.05,
+      "seedingBonus": 80000
+    },
+    {
+      "id": 2,
+      "name": "憨态可掬 Elite User",
+      "privilege": "-",
+      "interval": "P8W",
+      "downloaded": "120GB",
+      "ratio": 1.55,
+      "seedingBonus": 150000
+    },
+    {
+      "id": 3,
+      "name": "明姿憨憨 Crazy User",
+      "privilege": "可以在做种/下载/发布的时候选择匿名模式。",
+      "interval": "P15W",
+      "downloaded": "300GB",
+      "ratio": 2.05,
+      "seedingBonus": 300000
+    },
+    {
+      "id": 4,
+      "name": "裝憨打呆 Insane User",
+      "privilege": "-",
+      "interval": "P25W",
+      "downloaded": "500GB",
+      "ratio": 2.55,
+      "seedingBonus": 500000
+    },
+    {
+      "id": 5,
+      "name": "憨状可掬 Veteran User",
+      "privilege": "可以查看其它用户的评论、帖子历史。Veteran User及以上用户封存账号后不会被删除。",
+      "interval": "P40W",
+      "downloaded": "750GB",
+      "ratio": 3.05,
+      "seedingBonus": 900000
+    },
+    {
+      "id": 6,
+      "name": "憨痴可人 Extreme User",
+      "privilege": "可以更新过期的外部信息。",
+      "interval": "P60W",
+      "downloaded": "1TB",
+      "ratio": 3.55,
+      "seedingBonus": 1100000
+    },
+    {
+      "id": 7,
+      "name": "憨笑如花 Ultimate User",
+      "isKept": true,
+      "privilege": "得到一个邀请名额。Ultimate User及以上用户会永远保留账号。",
+      "interval": "P80W",
+      "downloaded": "1.5TB",
+      "ratio": 4.05,
+      "seedingBonus": 1300000
+    },
+    {
+      "id": 8,
+      "name": "满面娇憨 Nexus Master",
+      "isKept": true,
+      "privilege": "得到两个邀请名额。",
+      "interval": "P100W",
+      "downloaded": "3TB",
+      "ratio": 4.55,
+      "seedingBonus": 1500000
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "name": "天空",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "nameAka": [
+        "临时演员"
+      ],
+      "privilege": "新用户的默认级别。"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "nameAka": [
+        "跑龙套"
+      ],
+      "privilege": "NFO文档；请求续种；查看其它用户的种子历史；删除自己上传的字幕",
+      "interval": "P5W",
+      "downloaded": "200GB",
+      "ratio": 2,
+      "bonus": 600000
+    },
+    {
+      "id": 3,
+      "name": "Elite User",
+      "nameAka": [
+        "配角"
+      ],
+      "privilege": "查看邀请区",
+      "interval": "P10W",
+      "downloaded": "500GB",
+      "ratio": 2.5,
+      "bonus": 800000
+    },
+    {
+      "id": 4,
+      "name": "Crazy User",
+      "nameAka": [
+        "主演"
+      ],
+      "privilege": "在做种/下载/发布的时候选择匿名模式",
+      "interval": "P15W",
+      "downloaded": "1TB",
+      "ratio": 3,
+      "bonus": 1000000
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "nameAka": [
+        "领衔主演"
+      ],
+      "privilege": "查看普通日志",
+      "interval": "P20W",
+      "downloaded": "2TB",
+      "ratio": 3.5,
+      "bonus": 1500000
+    },
+    {
+      "id": 6,
+      "name": "Veteran User",
+      "nameAka": [
+        "明星"
+      ],
+      "privilege": "封存账号后不会被删除；查看其它用户的评论、帖子历史",
+      "interval": "P25W",
+      "downloaded": "4TB",
+      "ratio": 4,
+      "bonus": 2000000
+    },
+    {
+      "id": 7,
+      "name": "Extreme User",
+      "nameAka": [
+        "国际大腕"
+      ],
+      "privilege": "更新过期的外部信息；查看Extreme User论坛",
+      "interval": "P30W",
+      "downloaded": "6TB",
+      "ratio": 4.5,
+      "bonus": 2500000
+    },
+    {
+      "id": 8,
+      "name": "Ultimate User",
+      "nameAka": [
+        "影帝"
+      ],
+      "isKept": false,
+      "privilege": "永远保留账号",
+      "interval": "P45W",
+      "downloaded": "8TB",
+      "ratio": 5,
+      "bonus": 3500000
+    },
+    {
+      "id": 9,
+      "name": "Nexus Master",
+      "nameAka": [
+        "终身影帝"
+      ],
+      "isKept": false,
+      "privilege": "直接发布种子；可以查看排行榜；在网站开放邀请期间发送邀请",
+      "interval": "P65W",
+      "downloaded": "10TB",
+      "ratio": 5.5,
+      "bonus": 5000000
+    }
+  ]
+}

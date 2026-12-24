@@ -1,0 +1,103 @@
+{
+  "name": "HDU",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "新用户的默认级别。"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "nameAka": [
+        "初窥门径"
+      ],
+      "privilege": "可以直接发布种子；可以查看NFO文档；可以查看用户列表；可以请求续种； 可以发送邀请；可以查看其它用户的种子历史(如果用户隐私等级未设置为\"强\")； 可以删除自己上传的字幕。",
+      "interval": "P4W",
+      "downloaded": "50GB",
+      "ratio": 2
+    },
+    {
+      "id": 3,
+      "name": "Elite User",
+      "nameAka": [
+        "略有小成"
+      ],
+      "privilege": "略有小成(Elite User)及以上用户封存账号后不会被删除，可以进入论坛邀请区。",
+      "interval": "P8W",
+      "downloaded": "120GB",
+      "ratio": 2.5
+    },
+    {
+      "id": 4,
+      "name": "Crazy User",
+      "nameAka": [
+        "驾轻就熟"
+      ],
+      "privilege": "得到一个邀请名额。",
+      "interval": "P15W",
+      "downloaded": "300GB",
+      "ratio": 3
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "nameAka": [
+        "渐入佳境"
+      ],
+      "privilege": "得到一个邀请名额。",
+      "interval": "P25W",
+      "downloaded": "500GB",
+      "ratio": 3.85
+    },
+    {
+      "id": 6,
+      "name": "Veteran User",
+      "nameAka": [
+        "炉火纯青"
+      ],
+      "isKept": true,
+      "privilege": "得到一个邀请名额；可以查看其它用户的评论、帖子历史。炉火纯青(Veteran User)及以上用户会永远保留账号。",
+      "interval": "P40W",
+      "downloaded": "750GB",
+      "ratio": 5.95
+    },
+    {
+      "id": 7,
+      "name": "Extreme User",
+      "nameAka": [
+        "登峰造极"
+      ],
+      "isKept": true,
+      "privilege": "得到一个邀请名额；可以更新过期的外部信息；可以查看Extreme User论坛。",
+      "interval": "P60W",
+      "downloaded": "1TB",
+      "ratio": 6.55
+    },
+    {
+      "id": 8,
+      "name": "Ultimate User",
+      "nameAka": [
+        "举世无双"
+      ],
+      "isKept": true,
+      "privilege": "得到两个邀请名额。",
+      "interval": "P80W",
+      "downloaded": "1.5TB",
+      "ratio": 7.05
+    },
+    {
+      "id": 9,
+      "name": "Nexus Master",
+      "nameAka": [
+        "超凡入圣"
+      ],
+      "isKept": true,
+      "privilege": "得到三个邀请名额。",
+      "interval": "P100W",
+      "downloaded": "3TB",
+      "ratio": 8.85
+    }
+  ]
+}

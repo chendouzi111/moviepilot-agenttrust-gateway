@@ -1,0 +1,88 @@
+{
+  "name": "SpeedApp",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Peasant",
+      "nameAka": [
+        "农民"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "User",
+      "nameAka": [
+        "用户"
+      ],
+      "privilege": "Can invite other people.",
+      "interval": "P30D",
+      "uploaded": "25GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "nameAka": [
+        "超级用户"
+      ],
+      "privilege": "Can make requests.",
+      "interval": "P90D",
+      "uploaded": "200GB",
+      "ratio": 2
+    },
+    {
+      "id": 4,
+      "name": "Elite User",
+      "nameAka": [
+        "精英用户"
+      ],
+      "privilege": "Can be chosen as Hyperseeders (immune to HnR).",
+      "interval": "P180D",
+      "uploaded": "1TB",
+      "ratio": 3
+    },
+    {
+      "id": 5,
+      "name": "Xtreme User",
+      "nameAka": [
+        "极端用户"
+      ],
+      "privilege": "Same privileges as Elite User.",
+      "interval": "P12M",
+      "uploaded": "5TB",
+      "ratio": 4
+    },
+    {
+      "id": 6,
+      "name": "Super User",
+      "nameAka": [
+        "超级用户"
+      ],
+      "privilege": "Same privileges as Elite User.",
+      "interval": "P2Y",
+      "uploaded": "20TB",
+      "ratio": 5
+    },
+    {
+      "id": 7,
+      "name": "Legend User",
+      "nameAka": [
+        "传奇用户"
+      ],
+      "privilege": "Same privileges as Elite User.",
+      "interval": "P6Y",
+      "uploaded": "100TB",
+      "ratio": 6
+    },
+    {
+      "id": 8,
+      "name": "VIP",
+      "nameAka": [
+        "贵宾"
+      ],
+      "groupType": "vip",
+      "privilege": "Same privileges as Elite User, immune to automated HnR warnings."
+    }
+  ]
+}

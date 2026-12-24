@@ -1,0 +1,109 @@
+{
+  "name": "VC-Lib",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "一重加害",
+      "nameAka": [
+        "User"
+      ],
+      "privilege": "新用户的默认级别"
+    },
+    {
+      "id": 1,
+      "name": "二重变革",
+      "nameAka": [
+        "Power User"
+      ],
+      "privilege": "可以开始邀请新用户",
+      "interval": "P4W",
+      "downloaded": "50GB",
+      "ratio": 1,
+      "seedingBonus": 40000
+    },
+    {
+      "id": 2,
+      "name": "三重爱恋",
+      "nameAka": [
+        "Elite User"
+      ],
+      "privilege": "Elite User及以上用户封存账号后不会被删除。",
+      "interval": "P8W",
+      "downloaded": "100GB",
+      "ratio": 2,
+      "seedingBonus": 100000
+    },
+    {
+      "id": 3,
+      "name": "四重罪孽",
+      "nameAka": [
+        "Crazy User"
+      ],
+      "interval": "P15W",
+      "downloaded": "150GB",
+      "ratio": 3,
+      "seedingBonus": 300000
+    },
+    {
+      "id": 4,
+      "name": "五重空洞",
+      "nameAka": [
+        "Insane User"
+      ],
+      "interval": "P25W",
+      "downloaded": "200GB",
+      "ratio": 4,
+      "seedingBonus": 500000
+    },
+    {
+      "id": 5,
+      "name": "六重不忠",
+      "nameAka": [
+        "Veteran User"
+      ],
+      "isKept": true,
+      "privilege": "Veteran User及以上用户会永远保留账号。",
+      "interval": "P40W",
+      "downloaded": "250GB",
+      "ratio": 5,
+      "seedingBonus": 1000000
+    },
+    {
+      "id": 6,
+      "name": "七重痼病",
+      "nameAka": [
+        "Extreme User"
+      ],
+      "isKept": true,
+      "interval": "P60W",
+      "downloaded": "300GB",
+      "ratio": 6,
+      "seedingBonus": 1500000
+    },
+    {
+      "id": 7,
+      "name": "八重回归",
+      "nameAka": [
+        "Ultimate User"
+      ],
+      "isKept": true,
+      "interval": "P80W",
+      "downloaded": "350GB",
+      "ratio": 6,
+      "seedingBonus": 2000000
+    },
+    {
+      "id": 8,
+      "name": "九重现实",
+      "nameAka": [
+        "Nexus Master"
+      ],
+      "isKept": true,
+      "interval": "P100W",
+      "downloaded": "400GB",
+      "ratio": 8,
+      "seedingBonus": 5000000
+    }
+  ]
+}

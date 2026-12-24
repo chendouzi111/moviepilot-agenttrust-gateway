@@ -1,0 +1,108 @@
+{
+  "name": "春天",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "吸血鬼(Peasant)",
+      "nameAka": [
+        "Peasant"
+      ],
+      "privilege": "当以下情况时将被自动降至本级：如果你已经下载了超过 10GB，你应该有大于 0.6 的分享率；如果你已经下载了超过 50GB，你应该有大于 0.7 的分享率；如果你已经下载了超过 100GB，你应该有大于 0.8 的分享率；如果你已经下载了超过 200GB，你应该有大于 0.9 的分享率；如果你已经下载了超过 500GB，你应该有大于 1.0 的分享率。"
+    },
+    {
+      "id": 1,
+      "name": "新人(User)",
+      "privilege": "新用户的默认级别。可以发种，可以请求续种；可以在做种/下载/发布的时候选择匿名模式；可以上传字幕或删除自己上传的字幕；可以更新过期的外部信息。"
+    },
+    {
+      "id": 2,
+      "name": "精英(Elite)",
+      "privilege": "可以在做种/下载/发布的时候选择匿名模式；可以查看用户列表；可以查看排行榜；可以浏览论坛邀请区；自助申请保种员；等级加成 0.05。",
+      "ratio": 1.2,
+      "alternative": [
+        {
+          "downloaded": "500GB",
+          "seedingBonus": 100000,
+          "uploads": 1
+        },
+        {
+          "downloaded": "500GB",
+          "seedingBonus": 150000
+        },
+        {
+          "trueDownloaded": "2048GB",
+          "seedingBonus": 100000,
+          "uploads": 1
+        },
+        {
+          "trueDownloaded": "2048GB",
+          "seedingBonus": 150000
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "大师(Master)",
+      "privilege": "可以访问高级用户论坛，等级加成 0.15。",
+      "ratio": 1.2,
+      "alternative": [
+        {
+          "downloaded": "1TB",
+          "seedingBonus": 500000,
+          "uploads": 100
+        },
+        {
+          "downloaded": "1TB",
+          "seedingBonus": 1000000
+        },
+        {
+          "trueDownloaded": "4TB",
+          "seedingBonus": 500000,
+          "uploads": 100
+        },
+        {
+          "trueDownloaded": "4TB",
+          "seedingBonus": 1000000
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "神仙(God)",
+      "privilege": "彩色 ID 特权；可以查看普通日志；等级加成 0.25。",
+      "ratio": 2,
+      "alternative": [
+        {
+          "downloaded": "3TB",
+          "seedingBonus": 1200000,
+          "uploads": 300
+        },
+        {
+          "downloaded": "3TB",
+          "seedingBonus": 2400000
+        },
+        {
+          "trueDownloaded": "12TB",
+          "seedingBonus": 1200000,
+          "uploads": 300
+        },
+        {
+          "trueDownloaded": "12TB",
+          "seedingBonus": 2400000
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "神王(Immortal)",
+      "privilege": "成为当月神王时奖励当时邀请茉莉价格的一半茉莉，最酷炫的动态彩色 ID 特权；常规时期可以购买及发送邀请；等级加成0.35。"
+    },
+    {
+      "id": 100,
+      "name": "贵宾(VIP)",
+      "groupType": "vip",
+      "privilege": "贵宾(VIP)的权限和神王(Immortal)相同。贵宾(VIP)及其以上等级免除自动降级。"
+    }
+  ]
+}

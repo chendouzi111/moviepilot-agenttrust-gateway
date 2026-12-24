@@ -1,0 +1,29 @@
+{
+  "name": "IPTorrents",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Peasant"
+    },
+    {
+      "id": 1,
+      "name": "User"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "privilege": "Are able to make requests for torrents, view the Top 10, and apply for Uploader status.",
+      "interval": "P4W",
+      "downloaded": "5GB",
+      "uploaded": "50GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 3,
+      "name": "VIP",
+      "groupType": "vip",
+      "privilege": "Immune from H&R."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "ultrahd",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "新用户的默认级别。只能在每周六中午12点至每周日晚上11点59分发布种子。"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "privilege": "可以直接发布种子；可以查看NFO文档；可以查看用户列表；可以请求续种； 可以发送邀请； 可以查看排行榜；可以查看其它用户的种子历史(如果用户隐私等级未设置为\"强\")； 可以删除自己上传的字幕",
+      "interval": "P5W",
+      "downloaded": "100GB",
+      "ratio": 3,
+      "seedingBonus": 100000
+    },
+    {
+      "id": 3,
+      "name": "Elite User",
+      "privilege": "Elite User及以上用户封存账号后不会被删除",
+      "interval": "P10W",
+      "downloaded": "300GB",
+      "ratio": 3.5,
+      "seedingBonus": 200000
+    },
+    {
+      "id": 4,
+      "name": "Crazy User",
+      "privilege": "可以在做种/下载/发布的时候选择匿名模式",
+      "interval": "P15W",
+      "downloaded": "500GB",
+      "ratio": 4,
+      "seedingBonus": 400000
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "privilege": "可以查看普通日志",
+      "interval": "P20W",
+      "downloaded": "1TB",
+      "ratio": 4.5,
+      "seedingBonus": 600000
+    },
+    {
+      "id": 6,
+      "name": "Veteran User",
+      "isKept": true,
+      "privilege": "可以查看其它用户的评论、帖子历史。Veteran User及以上用户会永远保留账号",
+      "interval": "P25W",
+      "downloaded": "2TB",
+      "ratio": 5,
+      "seedingBonus": 800000
+    },
+    {
+      "id": 7,
+      "name": "Extreme User",
+      "isKept": true,
+      "privilege": "可以更新过期的外部信息；可以查看Extreme User论坛。【可以开启特别区和查看特别区资源】。",
+      "interval": "P30W",
+      "downloaded": "4TB",
+      "ratio": 5.5,
+      "seedingBonus": 1000000
+    },
+    {
+      "id": 8,
+      "name": "Ultimate User",
+      "isKept": true,
+      "privilege": "得到一个邀请名额",
+      "interval": "P35W",
+      "downloaded": "6TB",
+      "ratio": 6,
+      "seedingBonus": 1200000
+    },
+    {
+      "id": 9,
+      "name": "Nexus Master",
+      "isKept": true,
+      "privilege": "得到两个邀请名额",
+      "interval": "P40W",
+      "downloaded": "8TB",
+      "ratio": 6.5,
+      "seedingBonus": 1500000
+    }
+  ]
+}

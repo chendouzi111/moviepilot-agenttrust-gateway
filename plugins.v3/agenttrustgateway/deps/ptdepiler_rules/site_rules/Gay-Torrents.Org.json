@@ -1,0 +1,25 @@
+{
+  "name": "Gay-Torrents.Org",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Member",
+      "ratio": 0.4
+    },
+    {
+      "id": 2,
+      "name": "Poweruser",
+      "privilege": "Access to: Online Users, Tracker info",
+      "uploaded": "50GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 3,
+      "name": "Extrauser",
+      "privilege": "Access to: Online Users, Tracker info, Requests, Top 10 and Users",
+      "uploaded": "250GB",
+      "ratio": 2
+    }
+  ]
+}

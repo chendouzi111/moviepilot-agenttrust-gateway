@@ -1,0 +1,157 @@
+{
+  "name": "52PT",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "User",
+      "privilege": "新用户的默认级别"
+    },
+    {
+      "id": 1,
+      "name": "Power User",
+      "privilege": "得到一个邀请名额；可以查看NFO文档；可以请求续种； 可以发送邀请；可以查看其它用户的种子历史(如果用户隐私等级未设置为\"强\")； 允许发布新的趣味盒内容及编辑自己发布的趣味盒内容;可以删除自己上传的字幕。",
+      "interval": "P4W",
+      "downloaded": "50GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 2,
+      "name": "Elite User",
+      "privilege": "Elite User及以上用户封存账号后不会被删除。",
+      "interval": "P8W",
+      "downloaded": "120GB",
+      "ratio": 1.55
+    },
+    {
+      "id": 3,
+      "name": "Crazy User",
+      "privilege": "得到两个邀请名额；可以在做种/下载/发布的时候选择匿名模式。",
+      "interval": "P15W",
+      "downloaded": "300GB",
+      "ratio": 2.05
+    },
+    {
+      "id": 4,
+      "name": "Insane User",
+      "privilege": "可以查看普通日志。",
+      "interval": "P25W",
+      "downloaded": "1536GB",
+      "ratio": 2.55
+    },
+    {
+      "id": 5,
+      "name": "Veteran User",
+      "isKept": true,
+      "privilege": "得到三个邀请名额；可以查看其它用户的评论、帖子历史。Veteran User及以上用户会永远保留账号。",
+      "interval": "P40W",
+      "downloaded": "2560GB",
+      "ratio": 3.05
+    },
+    {
+      "id": 6,
+      "name": "Extreme User",
+      "isKept": true,
+      "privilege": "可以更新过期的外部信息；可以查看Extreme User论坛。",
+      "interval": "P60W",
+      "downloaded": "3072GB",
+      "ratio": 3.55
+    },
+    {
+      "id": 7,
+      "name": "Ultimate User",
+      "isKept": true,
+      "privilege": "得到五个邀请名额。",
+      "interval": "P80W",
+      "downloaded": "4608GB",
+      "ratio": 4.05
+    },
+    {
+      "id": 8,
+      "name": "Nexus Master",
+      "isKept": true,
+      "privilege": "得到十个邀请名额。",
+      "interval": "P100W",
+      "downloaded": "5632GB",
+      "ratio": 4.55
+    },
+    {
+      "id": 100,
+      "name": "名誉校长",
+      "nameAka": [
+        "名誉校长",
+        "名誉校长(VIP)",
+        "VIP",
+        "贵宾"
+      ],
+      "groupType": "vip",
+      "privilege": "VIP等级，享受特殊权限。"
+    },
+    {
+      "id": 101,
+      "name": "离退休",
+      "nameAka": [
+        "离退休",
+        "离退休(Retiree)",
+        "Retiree"
+      ],
+      "groupType": "manager",
+      "privilege": "离退休人员等级。"
+    },
+    {
+      "id": 102,
+      "name": "教员",
+      "nameAka": [
+        "教员",
+        "教员(Uploader)",
+        "Uploader"
+      ],
+      "groupType": "manager",
+      "privilege": "教员等级，负责内容上传。"
+    },
+    {
+      "id": 103,
+      "name": "教授",
+      "nameAka": [
+        "教授",
+        "教授(Moderator)",
+        "Moderator"
+      ],
+      "groupType": "manager",
+      "privilege": "教授等级，负责内容审核。"
+    },
+    {
+      "id": 104,
+      "name": "校长",
+      "nameAka": [
+        "校长",
+        "校长(Administrator)",
+        "Administrator"
+      ],
+      "groupType": "manager",
+      "privilege": "校长等级，最高管理权限。"
+    },
+    {
+      "id": 105,
+      "name": "校区维护",
+      "nameAka": [
+        "校区维护",
+        "校区维护(Sysop)",
+        "Sysop"
+      ],
+      "groupType": "manager",
+      "privilege": "校区维护等级，负责系统维护。"
+    },
+    {
+      "id": 106,
+      "name": "校区创始人",
+      "nameAka": [
+        "校区创始人",
+        "校区创始人(Staff Leader)",
+        "Staff Leader"
+      ],
+      "groupType": "manager",
+      "privilege": "校区创始人等级，最高权限。"
+    }
+  ]
+}

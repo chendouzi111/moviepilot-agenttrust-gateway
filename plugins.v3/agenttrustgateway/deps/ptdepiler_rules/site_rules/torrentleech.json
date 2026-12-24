@@ -1,0 +1,43 @@
+{
+  "name": "TorrentLeech",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "User",
+      "privilege": ""
+    },
+    {
+      "id": 1,
+      "name": "Power User",
+      "privilege": "Increased Points: 3%, Minimum Seeding Time: 8 days",
+      "interval": "P2W",
+      "uploaded": "200GB",
+      "ratio": 1.1
+    },
+    {
+      "id": 2,
+      "name": "Super User",
+      "privilege": "Increased Points: 5%, Minimum Seeding Time: 7 days",
+      "interval": "P12W",
+      "uploaded": "1TB",
+      "ratio": 2
+    },
+    {
+      "id": 3,
+      "name": "Extreme User",
+      "privilege": "Increased Points: 6%, Minimum Seeding Time: 6 days",
+      "interval": "P24W",
+      "uploaded": "10TB",
+      "ratio": 5
+    },
+    {
+      "id": 4,
+      "name": "TL GOD",
+      "privilege": "Increased Points: 8%, Minimum Seeding Time: 4 days",
+      "interval": "P52W",
+      "uploaded": "50TB",
+      "ratio": 8
+    }
+  ]
+}

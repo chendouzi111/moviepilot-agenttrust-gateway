@@ -1,0 +1,83 @@
+{
+  "name": "ReelFliX",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Leech"
+    },
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "1下载槽",
+      "uploaded": "50GiB",
+      "ratio": 0.8
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "privilege": "5下载槽",
+      "interval": "P5D",
+      "uploaded": "100GiB",
+      "ratio": 0.9,
+      "averageSeedingTime": "P1D"
+    },
+    {
+      "id": 3,
+      "name": "Pro",
+      "privilege": "上传种子 10下载槽 求种",
+      "interval": "P2W",
+      "uploaded": "500GiB",
+      "ratio": 1,
+      "averageSeedingTime": "P5D"
+    },
+    {
+      "id": 4,
+      "name": "Expert",
+      "privilege": "上传种子 无限下载槽 求种 自动通过候选",
+      "interval": "P1M",
+      "uploaded": "1TiB",
+      "ratio": 1.1,
+      "averageSeedingTime": "P15D"
+    },
+    {
+      "id": 5,
+      "name": "Elite",
+      "privilege": "上传种子 无限下载槽 发送邀请 自动通过候选 邀请论坛",
+      "interval": "P3M",
+      "uploaded": "2.5TiB",
+      "ratio": 1.2,
+      "averageSeedingTime": "P1M"
+    },
+    {
+      "id": 6,
+      "name": "Distributor",
+      "privilege": "上传种子 无限下载槽 发送邀请 自动通过候选 邀请论坛 所有种子可退款",
+      "interval": "P6M",
+      "uploaded": "5TiB",
+      "ratio": 1.25,
+      "seedingSize": "1TiB",
+      "averageSeedingTime": "P45D"
+    },
+    {
+      "id": 7,
+      "name": "Curator",
+      "privilege": "上传种子 无限下载槽 发送邀请 自动通过候选 邀请论坛 全站25%免费",
+      "interval": "P1Y",
+      "uploaded": "10TiB",
+      "ratio": 1.5,
+      "seedingSize": "2.5TiB",
+      "averageSeedingTime": "P3M"
+    },
+    {
+      "id": 8,
+      "name": "Archivist",
+      "privilege": "上传种子 无限下载槽 发送邀请 自动通过候选 邀请论坛 全站50%免费",
+      "interval": "P2Y",
+      "uploaded": "25TiB",
+      "ratio": 1.75,
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P6M"
+    }
+  ]
+}

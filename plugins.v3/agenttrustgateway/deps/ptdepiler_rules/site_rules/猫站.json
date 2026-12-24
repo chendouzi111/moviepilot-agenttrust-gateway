@@ -1,0 +1,124 @@
+{
+  "name": "猫站",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "伯曼猫 User",
+      "privilege": "新用户的默认级别。"
+    },
+    {
+      "id": 2,
+      "name": "加菲猫 POWER USER",
+      "privilege": "可以直接发布种子；可以查看邀请区；可以上传字幕和删除自己上传的字幕",
+      "interval": "P5W",
+      "downloaded": "50GB",
+      "ratio": 1.05,
+      "seedingBonus": 10000,
+      "uploads": 10
+    },
+    {
+      "id": 3,
+      "name": "布偶猫 ELITE USER",
+      "privilege": "可以请求续种",
+      "interval": "P10W",
+      "downloaded": "120GB",
+      "ratio": 1.55,
+      "seedingBonus": 30000,
+      "uploads": 20
+    },
+    {
+      "id": 4,
+      "name": "雪鞋猫 CRAZY USER",
+      "privilege": "可以查看排行榜",
+      "interval": "P24W",
+      "downloaded": "300GB",
+      "ratio": 2.05,
+      "seedingBonus": 80000,
+      "uploads": 30
+    },
+    {
+      "id": 5,
+      "name": "暹罗猫 INSANE USER",
+      "privilege": "可以查看普通日志",
+      "interval": "P32W",
+      "downloaded": "500GB",
+      "ratio": 2.55,
+      "seedingBonus": 150000,
+      "uploads": 40
+    },
+    {
+      "id": 6,
+      "name": "安哥拉猫 VETERAN USER",
+      "privilege": "可以查看其它用户的评论、帖子历史；封存账号后，不会因不活跃原因被临时封禁",
+      "interval": "P40W",
+      "downloaded": "750GB",
+      "ratio": 3.05,
+      "alternative": [
+        {
+          "seedingBonus": 300000,
+          "uploads": 50
+        },
+        {
+          "seedingBonus": 900000,
+          "uploads": 10
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "孟加拉猫 EXTREME USER",
+      "privilege": "可2次无条件不活跃解封，可以查看邀请树统计，初次升级赠送1枚永久邀请码",
+      "interval": "P48W",
+      "downloaded": "1024GB",
+      "ratio": 3.55,
+      "alternative": [
+        {
+          "seedingBonus": 600000,
+          "uploads": 60
+        },
+        {
+          "seedingBonus": 1800000,
+          "uploads": 10
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "山东狮子猫 ULTIMATE USER",
+      "privilege": "追加1次无条件不活跃解封，可以查看邀请树图，初次升级赠送2枚永久邀请码",
+      "interval": "P56W",
+      "downloaded": "1536GB",
+      "ratio": 4.05,
+      "alternative": [
+        {
+          "seedingBonus": 1200000,
+          "uploads": 70
+        },
+        {
+          "seedingBonus": 3600000,
+          "uploads": 10
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "四川简州猫 NEXUS MASTER",
+      "isKept": true,
+      "privilege": "用户不会因不活跃原因被临时封禁，初次升级赠送3枚永久邀请码",
+      "interval": "P112W",
+      "downloaded": "3072GB",
+      "ratio": 4.55,
+      "alternative": [
+        {
+          "seedingBonus": 2400000,
+          "uploads": 100
+        },
+        {
+          "seedingBonus": 9600000,
+          "uploads": 10
+        }
+      ]
+    }
+  ]
+}

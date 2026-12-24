@@ -1,0 +1,84 @@
+{
+  "name": "藏宝阁",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "寻宝学徒",
+      "privilege": "新用户的默认级别"
+    },
+    {
+      "id": 1,
+      "name": "初入江湖",
+      "privilege": "发布种子需要审核。",
+      "interval": "P4W",
+      "downloaded": "50GB",
+      "ratio": 1.05,
+      "seedingBonus": 30000
+    },
+    {
+      "id": 2,
+      "name": "熟练巧匠",
+      "privilege": "得到1个邀请名额",
+      "interval": "P8W",
+      "downloaded": "120GB",
+      "ratio": 1.55,
+      "seedingBonus": 80000
+    },
+    {
+      "id": 3,
+      "name": "慧眼识珍",
+      "privilege": "得到2个邀请名额，可以在做种/下载/发布的时候选择匿名模式。",
+      "interval": "P16W",
+      "downloaded": "300GB",
+      "ratio": 2.05,
+      "seedingBonus": 150000
+    },
+    {
+      "id": 4,
+      "name": "护阁精英",
+      "privilege": "可以查看普通日志。",
+      "interval": "P28W",
+      "downloaded": "500GB",
+      "ratio": 2.55,
+      "seedingBonus": 250000
+    },
+    {
+      "id": 5,
+      "name": "传法执事",
+      "privilege": "得到3个邀请名额，可以查看其它用户的评论、帖子历史。",
+      "interval": "P40W",
+      "downloaded": "750GB",
+      "ratio": 3.05,
+      "seedingBonus": 400000
+    },
+    {
+      "id": 6,
+      "name": "藏经长老",
+      "privilege": "可以更新过期的外部信息。",
+      "interval": "P56W",
+      "downloaded": "1TB",
+      "ratio": 3.55,
+      "seedingBonus": 600000
+    },
+    {
+      "id": 7,
+      "name": "镇阁宗师",
+      "privilege": "得到5个邀请名额。",
+      "interval": "P76W",
+      "downloaded": "1.5TB",
+      "ratio": 4.05,
+      "seedingBonus": 900000
+    },
+    {
+      "id": 8,
+      "name": "殿堂尊者",
+      "isKept": true,
+      "privilege": "得到10个邀请名额,殿堂尊者及以上用户会永远保留账号。",
+      "interval": "P100W",
+      "downloaded": "3TB",
+      "ratio": 4.55,
+      "seedingBonus": 1500000
+    }
+  ]
+}

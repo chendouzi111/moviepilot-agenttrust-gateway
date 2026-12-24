@@ -1,0 +1,37 @@
+{
+  "name": "Aidoru!Online",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Member",
+      "privilege": "Can download, upload torrents；Ratio effects availability of new torrents"
+    },
+    {
+      "id": 2,
+      "name": "Sharer ",
+      "privilege": "Can download, upload torrents；Ratio has no effect on availability of new torrents；Notification and highlighting of new comments",
+      "interval": "P6M",
+      "averageSeedingTime": "P20H",
+      "uploads": 50
+    },
+    {
+      "id": 3,
+      "name": "Distributor",
+      "privilege": "Can download, upload torrents；Ratio has no effect on availability of new torrents；Notification and highlighting of new comments；Can view peers on torrents；Can view user list of who completed downloading a torrent",
+      "ratio": 1,
+      "averageSeedingTime": "P5D",
+      "uploads": 500
+    },
+    {
+      "id": 4,
+      "name": "Uploader",
+      "privilege": "user who uploads new content to the site on a regular basis"
+    },
+    {
+      "id": 5,
+      "name": "Uploader+",
+      "privilege": "uploader who has a low freeleech ratio"
+    }
+  ]
+}

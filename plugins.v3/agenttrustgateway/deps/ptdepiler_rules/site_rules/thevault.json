@@ -1,0 +1,27 @@
+{
+  "name": "TheVault",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "Can leech up to 10 torrents at a time."
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "privilege": "Able to leech 50 torrents at a time. Has full request privileges.",
+      "interval": "P28D",
+      "uploaded": "25GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 3,
+      "name": "Extreme User",
+      "privilege": "Able to leech 100 torrents at a time.",
+      "interval": "P60D",
+      "uploaded": "60GB",
+      "ratio": 2.05
+    }
+  ]
+}

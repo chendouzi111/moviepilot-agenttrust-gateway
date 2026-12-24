@@ -1,0 +1,62 @@
+{
+  "name": "HD-Space",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Members",
+      "privilege": "Have access to Torrents, Seed Bonus, Upload, Helpdesk, Lottery pages."
+    },
+    {
+      "id": 2,
+      "name": "HD Spacer",
+      "privilege": "Have access to BlackJack, Expected, Catalog, Games pages.",
+      "uploaded": "100GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 3,
+      "name": "HD Astronaut",
+      "privilege": "Have access to HD Spacer extras and Top 10, Members, Requests, Episode pages.",
+      "uploaded": "500GB",
+      "ratio": 2.25
+    },
+    {
+      "id": 4,
+      "name": "HD Alien",
+      "privilege": "Same access like HD Astronaut.",
+      "uploaded": "2TB",
+      "ratio": 4.25
+    },
+    {
+      "id": 5,
+      "name": "HD Internal",
+      "privilege": "Same access like HD Alien. Plus Golden Status for the uploaded torrents."
+    },
+    {
+      "id": 6,
+      "name": "VIP",
+      "nameAka": [
+        "V.I.P."
+      ],
+      "groupType": "vip",
+      "privilege": "Same access like HD Astronaut, immune to automatic demotion, automated HnR warnings and ratio watch."
+    },
+    {
+      "id": 7,
+      "name": "Uploader",
+      "groupType": "manager",
+      "privilege": "Access to HD Spacer and HD Astronaut extras. May upload and download any torrents.",
+      "uploads": 20
+    },
+    {
+      "id": 8,
+      "name": "Elite Uploader",
+      "groupType": "manager",
+      "privilege": "Same access like Uploader.",
+      "uploaded": "20TB",
+      "ratio": 7,
+      "uploads": 100
+    }
+  ]
+}

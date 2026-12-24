@@ -1,0 +1,77 @@
+{
+  "name": "LemonHD",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 0,
+      "name": "User",
+      "privilege": ""
+    },
+    {
+      "id": 1,
+      "name": "Power User",
+      "privilege": "可以查看NFO文档；可以请求续种；可以查看其它用户的种子历史(如果用户隐私等级未设置为\"强\")； 可以删除自己上传的字幕。",
+      "interval": "P5W",
+      "downloaded": "200GB",
+      "ratio": 2
+    },
+    {
+      "id": 2,
+      "name": "Elite User",
+      "privilege": "同Power User",
+      "interval": "P10W",
+      "downloaded": "500GB",
+      "ratio": 2.5
+    },
+    {
+      "id": 3,
+      "name": "Crazy User",
+      "privilege": "可以在做种/下载/发布的时候选择匿名模式。",
+      "interval": "P15W",
+      "downloaded": "1TB",
+      "ratio": 3
+    },
+    {
+      "id": 4,
+      "name": "Insane User",
+      "privilege": "同Crazy User。",
+      "interval": "P20W",
+      "downloaded": "2TB",
+      "ratio": 3.5
+    },
+    {
+      "id": 5,
+      "name": "Veteran User",
+      "privilege": "可以查看其它用户的评论、帖子历史。Veteran User及以上用户封存账号后不会被删除。",
+      "interval": "P25W",
+      "downloaded": "4TB",
+      "ratio": 4
+    },
+    {
+      "id": 6,
+      "name": "Extreme User",
+      "privilege": "可以更新过期的外部信息；可以查看Extreme User论坛。",
+      "interval": "P30W",
+      "downloaded": "6TB",
+      "ratio": 4.5
+    },
+    {
+      "id": 7,
+      "name": "Ultimate User",
+      "isKept": true,
+      "privilege": "Ultimate User及以上用户会永远保留账号，但不等于不会被封禁。此等级以上（含）免除站点定期进行的数据增量考核。",
+      "interval": "P45W",
+      "downloaded": "8TB",
+      "ratio": 5
+    },
+    {
+      "id": 8,
+      "name": "Nexus Master",
+      "isKept": true,
+      "privilege": "被视为站点精英成员，免除站点数据增量考核，永久保留账号；可以直接发布种子；可以查看排行榜；可以在网站开放邀请期间发送邀请，管理员设置的特殊情况除外；",
+      "interval": "P65W",
+      "downloaded": "10TB",
+      "ratio": 5.5
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "name": "红叶",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "新用户的默认级别"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "privilege": "首次升级PU将获得1个邀请",
+      "interval": "P4W",
+      "downloaded": "100GB",
+      "ratio": 1.05,
+      "seedingBonus": 60000
+    },
+    {
+      "id": 3,
+      "name": "Elite User",
+      "privilege": "Elite User及以上等级用户封存账号（在控制面板）后不会被禁用账号",
+      "interval": "P8W",
+      "downloaded": "200GB",
+      "ratio": 1.55,
+      "seedingBonus": 120000
+    },
+    {
+      "id": 4,
+      "name": "Crazy User",
+      "privilege": "首次升级CU将获得2个邀请",
+      "interval": "P15W",
+      "downloaded": "400GB",
+      "ratio": 2.05,
+      "seedingBonus": 200000
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "privilege": "",
+      "interval": "P25W",
+      "downloaded": "800GB",
+      "ratio": 2.55,
+      "seedingBonus": 400000
+    },
+    {
+      "id": 6,
+      "name": "Veteran User",
+      "privilege": "Veteran User及以上等级的用户可免除不活跃封禁；首次升级VU将获得3个邀请",
+      "interval": "P40W",
+      "downloaded": "1600GB",
+      "ratio": 3.05,
+      "seedingBonus": 600000
+    },
+    {
+      "id": 7,
+      "name": "Extreme User",
+      "privilege": "",
+      "interval": "P60W",
+      "downloaded": "2400GB",
+      "ratio": 3.55,
+      "seedingBonus": 800000
+    },
+    {
+      "id": 8,
+      "name": "Ultimate User",
+      "privilege": "首次升级UU将获得5邀请",
+      "interval": "P80W",
+      "downloaded": "3200GB",
+      "ratio": 4.05,
+      "seedingBonus": 1000000
+    },
+    {
+      "id": 9,
+      "name": "四川简州猫 NEXUS MASTER",
+      "privilege": "首次升级NM将获得10个邀请",
+      "interval": "P100W",
+      "downloaded": "4000GB",
+      "ratio": 4.55,
+      "seedingBonus": 2000000
+    }
+  ]
+}

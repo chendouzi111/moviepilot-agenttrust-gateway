@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" width="1280" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D0E11"/>
+      <stop offset="0.55" stop-color="#160F2B"/>
+      <stop offset="1" stop-color="#2A1758"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#B08CFF"/>
+      <stop offset="1" stop-color="#8D51F9"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="520" fill="url(#bg)"/>
+  <circle cx="1030" cy="110" r="190" fill="#8D51F9" opacity="0.35" filter="url(#glow)"/>
+  <circle cx="140" cy="470" r="170" fill="#4E7BFF" opacity="0.16" filter="url(#glow)"/>
+  <g opacity="0.07" stroke="#FFFFFF">
+    <path d="M0 80 H1280 M0 160 H1280 M0 240 H1280 M0 320 H1280 M0 400 H1280 M0 480 H1280"/>
+    <path d="M80 0 V520 M160 0 V520 M240 0 V520 M320 0 V520 M400 0 V520 M480 0 V520 M560 0 V520 M640 0 V520 M720 0 V520 M800 0 V520 M880 0 V520 M960 0 V520 M1040 0 V520 M1120 0 V520 M1200 0 V520"/>
+  </g>
+  <g transform="translate(76,70)">
+    <rect x="0" y="0" width="120" height="120" rx="30" fill="url(#accent)"/>
+    <path d="M60 24 L91 35 V59 C91 78 78 92 60 102 C42 92 29 78 29 59 V35 Z" fill="#FFFFFF" opacity="0.97"/>
+    <path d="M43 59 H77 C81 59 84 62 84 66 V75 C84 79 81 82 77 82 H62 L48 92 V82 H43 C39 82 36 79 36 75 V66 C36 62 39 59 43 59 Z" fill="#8D51F9"/>
+    <circle cx="49" cy="70" r="3.4" fill="#FFFFFF"/><circle cx="60" cy="70" r="3.4" fill="#FFFFFF"/><circle cx="71" cy="70" r="3.4" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(232,82)" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <text x="0" y="34" font-size="44" font-weight="800" fill="#FFFFFF">AgentTrust <tspan fill="#B08CFF">智能体授信</tspan></text>
+    <text x="0" y="72" font-size="19" fill="#C9B8F5">MoviePilot v3 插件 · 授信名单 · 通知聚合 · 微信订阅消息 · 站点 / 插件 / 系统管理</text>
+    <g font-size="15" font-weight="600">
+      <rect x="0" y="106" width="128" height="38" rx="19" fill="#8D51F92E" stroke="#8D51F980"/>
+      <text x="64" y="130" text-anchor="middle" fill="#D9C7FF">🛡️ 授信 /check</text>
+      <rect x="142" y="106" width="154" height="38" rx="19" fill="#8D51F92E" stroke="#8D51F980"/>
+      <text x="219" y="130" text-anchor="middle" fill="#D9C7FF">🔔 微信订阅推送</text>
+      <rect x="310" y="106" width="170" height="38" rx="19" fill="#8D51F92E" stroke="#8D51F980"/>
+      <text x="395" y="130" text-anchor="middle" fill="#D9C7FF">🛰️ 站点管理（管理员）</text>
+      <rect x="494" y="106" width="190" height="38" rx="19" fill="#8D51F92E" stroke="#8D51F980"/>
+      <text x="589" y="130" text-anchor="middle" fill="#D9C7FF">🧩 插件 / 系统状态</text>
+    </g>
+  </g>
+  <g transform="translate(76,300)" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <rect x="0" y="0" width="500" height="150" rx="20" fill="#191B25" stroke="#3A3D52" stroke-width="2"/>
+    <text x="26" y="38" font-size="15" font-weight="700" fill="#FFFFFF">插件元数据</text>
+    <text x="26" y="68" font-size="14" fill="#D9DAE3">plugin_id: AgentTrust　·　plugin_version: 1.4.1</text>
+    <text x="26" y="96" font-size="14" fill="#D9DAE3">labels: 用户, 权限, 智能体　·　level: 1</text>
+    <text x="26" y="124" font-size="14" fill="#8E90A6">system_version: &gt;=3.0.0　·　author: chendouzi</text>
+  </g>
+  <g transform="translate(616,80)" filter="url(#shadow)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <rect x="0" y="0" width="588" height="370" rx="24" fill="#12141D" stroke="#4A3B72" stroke-width="2"/>
+    <circle cx="28" cy="28" r="6" fill="#FF5F57"/><circle cx="50" cy="28" r="6" fill="#FEBC2E"/><circle cx="72" cy="28" r="6" fill="#28C840"/>
+    <text x="110" y="33" font-size="13" fill="#8E90A6">/api/v1/plugin/AgentTrust/*</text>
+    <g font-size="14" fill="#D9DAE3">
+      <text x="30" y="86" fill="#B08CFF">GET</text><text x="86" y="86">/check</text><text x="210" y="86" fill="#8E90A6">授信校验（管理员自动放行）</text>
+      <text x="30" y="124" fill="#B08CFF">GET</text><text x="86" y="124">/notifications</text><text x="250" y="124" fill="#8E90A6">订阅 / 下载 / 入库通知</text>
+      <text x="30" y="162" fill="#B08CFF">POST</text><text x="86" y="162">/wx/bind · /wx/quota</text><text x="310" y="162" fill="#8E90A6">openid 与推送额度</text>
+      <text x="30" y="200" fill="#B08CFF">GET</text><text x="86" y="200">/site/status</text><text x="250" y="200" fill="#8E90A6">站点等级 / 分享率 / 做种</text>
+      <text x="30" y="238" fill="#B08CFF">POST</text><text x="86" y="238">/site/signin/start</text><text x="290" y="238" fill="#8E90A6">调用 PTSiteSignIn</text>
+      <text x="30" y="276" fill="#B08CFF">POST</text><text x="86" y="276">/site/keep/start</text><text x="290" y="276" fill="#8E90A6">复用 PTDepilerMp 规则</text>
+      <text x="30" y="314" fill="#B08CFF">GET</text><text x="86" y="314">/admin/plugins</text><text x="270" y="314" fill="#8E90A6">启停 / 重载 / 系统状态</text>
+      <text x="30" y="346" fill="#6FD3A3">→</text><text x="86" y="346" fill="#8E90A6">仅管理员：super_user 二次校验</text>
+    </g>
+  </g>
+</svg>

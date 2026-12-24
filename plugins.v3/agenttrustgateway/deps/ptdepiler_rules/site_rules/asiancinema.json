@@ -1,0 +1,83 @@
+{
+  "name": "AsianCinema",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Leech"
+    },
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "4 download slots",
+      "ratio": 0.4
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "privilege": "10 download slots",
+      "interval": "P1M",
+      "uploaded": "1TB",
+      "ratio": 0.4,
+      "uploads": 1
+    },
+    {
+      "id": 3,
+      "name": "Super User",
+      "privilege": "25 download slots",
+      "interval": "P2M",
+      "uploaded": "5TB",
+      "ratio": 0.4,
+      "uploads": 5
+    },
+    {
+      "id": 4,
+      "name": "Extreme User",
+      "privilege": "50 download slots; Trusted member",
+      "interval": "P3M",
+      "uploaded": "20TB",
+      "ratio": 0.4,
+      "uploads": 10
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "privilege": "50 download slots; Trusted member",
+      "interval": "P6M",
+      "uploaded": "50TB",
+      "ratio": 0.4,
+      "uploads": 15
+    },
+    {
+      "id": 6,
+      "name": "Veteran",
+      "privilege": "Special freeleech",
+      "interval": "P1Y",
+      "uploaded": "100TB",
+      "ratio": 0.4,
+      "uploads": 20
+    },
+    {
+      "id": 7,
+      "name": "Seeder",
+      "privilege": "Trusted member",
+      "interval": "P1M",
+      "uploaded": "200TB",
+      "ratio": 1.5,
+      "seedingSize": "20TB",
+      "averageSeedingTime": "P1M",
+      "uploads": 5
+    },
+    {
+      "id": 8,
+      "name": "Archivist",
+      "privilege": "Immunity from H&Rs & Special freeleech",
+      "interval": "P3M",
+      "uploaded": "400TB",
+      "ratio": 1.5,
+      "seedingSize": "40TB",
+      "averageSeedingTime": "P2M",
+      "uploads": 10
+    }
+  ]
+}

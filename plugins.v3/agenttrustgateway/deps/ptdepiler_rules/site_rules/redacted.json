@@ -1,0 +1,67 @@
+{
+  "name": "Redacted",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User"
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "privilege": "",
+      "interval": "P1W",
+      "uploaded": "10GB",
+      "ratio": 0.65
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "isKept": true,
+      "privilege": "Invites forums; Immunity from inactivity disabling",
+      "interval": "P2W",
+      "uploaded": "25GB",
+      "ratio": 0.65,
+      "uploads": 5
+    },
+    {
+      "id": 4,
+      "name": "Elite",
+      "isKept": true,
+      "privilege": "",
+      "interval": "P4W",
+      "uploaded": "100GB",
+      "ratio": 0.65,
+      "uploads": 50
+    },
+    {
+      "id": 5,
+      "name": "Torrent Master",
+      "isKept": true,
+      "privilege": "Unlimited invites",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 0.65,
+      "uploads": 500
+    },
+    {
+      "id": 6,
+      "name": "Power TM",
+      "isKept": true,
+      "privilege": "",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 0.65
+    },
+    {
+      "id": 7,
+      "name": "Elite TM",
+      "isKept": true,
+      "privilege": "",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 0.65,
+      "perfectFlacs": 500
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "name": "ULCX",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Leech"
+    },
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "10下载槽 发送邀请",
+      "ratio": 0.6
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "privilege": "15下载槽 发送邀请",
+      "interval": "P2W",
+      "uploaded": "1TiB",
+      "ratio": 0.6
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "privilege": "20下载槽 发送邀请",
+      "interval": "P1M",
+      "uploaded": "3TiB",
+      "ratio": 1
+    },
+    {
+      "id": 4,
+      "name": "Elite",
+      "privilege": "25下载槽 发送邀请 自动通过候选",
+      "interval": "P1M",
+      "uploaded": "10TiB",
+      "ratio": 1.05
+    },
+    {
+      "id": 5,
+      "name": "Seeder",
+      "privilege": "25下载槽 发送邀请 免疫HR 自动通过候选",
+      "interval": "P2M",
+      "ratio": 1,
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P1M"
+    },
+    {
+      "id": 6,
+      "name": "Archivist",
+      "privilege": "无限下载槽 发送邀请 站免 免疫HR 自动通过候选",
+      "interval": "P3M",
+      "ratio": 1,
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P1M"
+    },
+    {
+      "id": 7,
+      "name": "Master",
+      "privilege": "无限下载槽 发送邀请 站免 免疫HR 自动通过候选",
+      "interval": "P4M",
+      "uploaded": "50TiB",
+      "ratio": 1.1,
+      "seedingSize": "20TiB",
+      "averageSeedingTime": "P3M"
+    },
+    {
+      "id": 8,
+      "name": "Veteran",
+      "privilege": "无限下载槽 发送邀请 站免 免疫HR 自动通过候选",
+      "interval": "P5M",
+      "uploaded": "100TiB",
+      "ratio": 1.1,
+      "seedingSize": "30TiB",
+      "averageSeedingTime": "P4M"
+    }
+  ]
+}

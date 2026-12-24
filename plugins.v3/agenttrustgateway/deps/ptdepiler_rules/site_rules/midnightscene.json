@@ -1,0 +1,75 @@
+{
+  "name": "MidnightScene",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Leech",
+      "privilege": "1下载槽",
+      "ratio": 0
+    },
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "无限下载槽 上传种子",
+      "ratio": 0
+    },
+    {
+      "id": 2,
+      "name": "PowerUser",
+      "privilege": "无限下载槽 上传种子",
+      "interval": "P1M",
+      "uploaded": "1TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 3,
+      "name": "SuperUser",
+      "privilege": "无限下载槽 上传种子",
+      "interval": "P2M",
+      "uploaded": "5TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 4,
+      "name": "ExtremeUser",
+      "privilege": "无限下载槽 上传种子 免审核发布",
+      "interval": "P3M",
+      "uploaded": "20TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 5,
+      "name": "InsaneUser",
+      "privilege": "无限下载槽 上传种子 免审核发布",
+      "interval": "P6M",
+      "uploaded": "50TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 6,
+      "name": "Veteran",
+      "privilege": "无限下载槽 上传种子 全站免费 免审核发布",
+      "interval": "P1Y",
+      "uploaded": "100TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 7,
+      "name": "Seeder",
+      "privilege": "无限下载槽 上传种子 免疫自动 HnR 警告 免审核发布",
+      "interval": "P1M",
+      "ratio": 0.4,
+      "seedingSize": "5TiB"
+    },
+    {
+      "id": 8,
+      "name": "Archivist",
+      "privilege": "无限下载槽 上传种子 全站免费 免疫自动 HnR 警告 免审核发布",
+      "interval": "P3M",
+      "ratio": 0.4,
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P2M"
+    }
+  ]
+}

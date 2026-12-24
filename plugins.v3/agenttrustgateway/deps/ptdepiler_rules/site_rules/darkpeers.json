@@ -1,0 +1,108 @@
+{
+  "name": "darkpeers",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Leech",
+      "privilege": "0下载槽",
+      "ratio": 0
+    },
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "10下载槽 上传种子",
+      "ratio": 0.8
+    },
+    {
+      "id": 2,
+      "name": "PowerUser",
+      "privilege": "15下载槽 上传种子 发送邀请",
+      "interval": "P1M",
+      "uploaded": "1TiB",
+      "ratio": 0.8,
+      "seedingSize": "100GiB"
+    },
+    {
+      "id": 3,
+      "name": "Seeder",
+      "privilege": "15下载槽 上传种子 发送邀请",
+      "interval": "P1M",
+      "ratio": 0.8,
+      "seedingSize": "3TiB",
+      "averageSeedingTime": "P1M"
+    },
+    {
+      "id": 4,
+      "name": "SuperUser",
+      "privilege": "20下载槽 上传种子 发送邀请",
+      "interval": "P2M",
+      "uploaded": "5TiB",
+      "ratio": 0.8,
+      "seedingSize": "500GiB",
+      "uploads": 5
+    },
+    {
+      "id": 5,
+      "name": "Collector",
+      "privilege": "20下载槽 上传种子 发送邀请",
+      "interval": "P2M",
+      "ratio": 0.8,
+      "seedingSize": "8TiB",
+      "averageSeedingTime": "P2M"
+    },
+    {
+      "id": 6,
+      "name": "ExtremeUser",
+      "privilege": "40下载槽 上传种子 发送邀请 免审核发布 访问邀请区",
+      "interval": "P4M",
+      "uploaded": "20TiB",
+      "ratio": 0.8,
+      "seedingSize": "1TiB",
+      "averageSeedingTime": "P2M",
+      "uploads": 15
+    },
+    {
+      "id": 7,
+      "name": "Hoarder",
+      "privilege": "40下载槽 上传种子 发送邀请 免审核发布 访问邀请区",
+      "interval": "P4M",
+      "ratio": 0.8,
+      "seedingSize": "16TiB",
+      "averageSeedingTime": "P3M"
+    },
+    {
+      "id": 8,
+      "name": "InsaneUser",
+      "privilege": "50下载槽 上传种子 发送邀请 免疫自动 HnR 警告 免审核发布 访问邀请区",
+      "interval": "P8M",
+      "uploaded": "60TiB",
+      "ratio": 0.8,
+      "seedingSize": "25TiB",
+      "averageSeedingTime": "P3M",
+      "uploads": 50
+    },
+    {
+      "id": 9,
+      "name": "Veteran",
+      "privilege": "无限下载槽 上传种子 发送邀请 全站免费 免疫自动 HnR 警告 免审核发布 访问邀请区",
+      "interval": "P1Y",
+      "uploaded": "120TiB",
+      "ratio": 1,
+      "seedingSize": "40TiB",
+      "averageSeedingTime": "P4M",
+      "uploads": 100
+    },
+    {
+      "id": 10,
+      "name": "Legend",
+      "privilege": "无限下载槽 上传种子 发送邀请 全站免费 2x上传 免疫自动 HnR 警告 免审核发布 访问邀请区",
+      "interval": "P2Y",
+      "uploaded": "200TiB",
+      "ratio": 1.2,
+      "seedingSize": "50TiB",
+      "averageSeedingTime": "P5M",
+      "uploads": 300
+    }
+  ]
+}

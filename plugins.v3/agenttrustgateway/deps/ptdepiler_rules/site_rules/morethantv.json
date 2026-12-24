@@ -1,0 +1,130 @@
+{
+  "name": "MoreThanTV",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Runner",
+      "privilege": "Userclass for newly registered users"
+    },
+    {
+      "id": 2,
+      "name": "Grip",
+      "privilege": "Request Creation; Bookmarks; Poll Making; Notifications Access; Can play the slots",
+      "interval": "P2W",
+      "uploaded": "10GB"
+    },
+    {
+      "id": 3,
+      "name": "Key Grip",
+      "privilege": "Upload privileges; Subscription, Creation & Personal Collage Access; Top 10 Access; Advanced Search Access; Inactivity disabled after a few months",
+      "interval": "P4W",
+      "uploaded": "200GB"
+    },
+    {
+      "id": 4,
+      "name": "Camera Operator",
+      "privilege": "Advanced top 10 Access; Invite Forum Access; View Site Stats; Can Add Tags; Can Vote on Tags; Can set a torrent signature",
+      "interval": "P8W",
+      "uploaded": "500GB"
+    },
+    {
+      "id": 5,
+      "name": "Boom Operator",
+      "privilege": "Advanced Site Stats; Boom Operator Restricted forum; Can make/delete private upload templates; Can purchase invites from bonus shop",
+      "interval": "P12W",
+      "uploaded": "1000GB",
+      "uploads": 10,
+      "posts": 5
+    },
+    {
+      "id": 6,
+      "name": "Gaffer",
+      "privilege": "Gaffer Restricted forum; Can send invites while site is past user limit",
+      "interval": "P24W",
+      "uploaded": "2000GB",
+      "uploads": 100,
+      "posts": 10
+    },
+    {
+      "id": 7,
+      "name": "Engineer",
+      "isKept": true,
+      "privilege": "Engineer Restricted forum; FREE Invites (Send a staff PM for us to credit your account); Immune from inactivity disablement",
+      "interval": "P48W",
+      "uploaded": "3000GB",
+      "uploads": 500,
+      "posts": 25
+    },
+    {
+      "id": 100,
+      "name": "Assistant Producer",
+      "groupType": "vip"
+    },
+    {
+      "id": 101,
+      "name": "Donor",
+      "groupType": "vip"
+    },
+    {
+      "id": 102,
+      "name": "Network Affiliate",
+      "groupType": "vip"
+    },
+    {
+      "id": 103,
+      "name": "Former Staff",
+      "groupType": "vip"
+    },
+    {
+      "id": 104,
+      "name": "Internal",
+      "groupType": "vip"
+    },
+    {
+      "id": 200,
+      "name": "Production Supervisor",
+      "groupType": "manager"
+    },
+    {
+      "id": 201,
+      "name": "Junior Developer",
+      "groupType": "manager"
+    },
+    {
+      "id": 202,
+      "name": "Manager",
+      "groupType": "manager"
+    },
+    {
+      "id": 203,
+      "name": "Executive Producer",
+      "groupType": "manager"
+    },
+    {
+      "id": 204,
+      "name": "Senior Developer",
+      "groupType": "manager"
+    },
+    {
+      "id": 205,
+      "name": "Director",
+      "groupType": "manager"
+    },
+    {
+      "id": 206,
+      "name": "Showrunner",
+      "groupType": "manager"
+    },
+    {
+      "id": 210,
+      "name": "First Line Support",
+      "groupType": "manager"
+    },
+    {
+      "id": 211,
+      "name": "Tagger",
+      "groupType": "manager"
+    }
+  ]
+}

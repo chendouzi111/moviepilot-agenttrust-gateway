@@ -1,0 +1,79 @@
+{
+  "name": "TU88",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "新用戶的預設級別。"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "privilege": "得到一個邀請名額；可以直接發布種子；可以檢視NFO文件；可以檢視用戶清單；可以要求續種； 可以傳送邀請； 可以檢視排行榜；可以檢視其他用戶的種子曆史(如果用戶隱私等級未設定為\"強\")； 可以移除自己上傳的字幕。",
+      "interval": "P5W",
+      "downloaded": "20GB",
+      "ratio": 1.5
+    },
+    {
+      "id": 3,
+      "name": "Elite User",
+      "privilege": "得到一個邀請名額；Elite User及以上用戶封存賬號后不會被移除。",
+      "interval": "P10W",
+      "downloaded": "60GB",
+      "ratio": 2
+    },
+    {
+      "id": 4,
+      "name": "Crazy User",
+      "privilege": "得到一個邀請名額；可以在做種/下載/發布的時候選取匿名型態。",
+      "interval": "P15W",
+      "downloaded": "200GB",
+      "ratio": 2.5
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "privilege": "得到一個邀請名額；可以檢視普通日誌。",
+      "interval": "P20W",
+      "downloaded": "400GB",
+      "ratio": 3
+    },
+    {
+      "id": 6,
+      "name": "Veteran User",
+      "isKept": true,
+      "privilege": "得到兩個邀請名額；可以檢視其他用戶的評論、帖子曆史。Veteran User及以上用戶會永遠保留賬號。",
+      "interval": "P25W",
+      "downloaded": "600GB",
+      "ratio": 3.5
+    },
+    {
+      "id": 7,
+      "name": "Extreme User",
+      "isKept": true,
+      "privilege": "得到一個邀請名額；可以更新過期的外部資訊；可以檢視Extreme User論壇。",
+      "interval": "P25W",
+      "downloaded": "1024GB",
+      "ratio": 4
+    },
+    {
+      "id": 8,
+      "name": "Ultimate User",
+      "isKept": true,
+      "privilege": "得到三個邀請名額。",
+      "interval": "P30W",
+      "downloaded": "2048GB",
+      "ratio": 4.5
+    },
+    {
+      "id": 9,
+      "name": "Nexus Master",
+      "isKept": true,
+      "privilege": "得到五個邀請名額。",
+      "interval": "P30W",
+      "downloaded": "3072GB",
+      "ratio": 5
+    }
+  ]
+}

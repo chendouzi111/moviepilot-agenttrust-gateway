@@ -1,0 +1,49 @@
+{
+  "name": "RetroFlix",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Film Dummy"
+    },
+    {
+      "id": 2,
+      "name": "Film Stunt"
+    },
+    {
+      "id": 3,
+      "name": "Movie Lover",
+      "privilege": "Can view Topten, ask for reseed, section.",
+      "interval": "P4W",
+      "downloaded": "50GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 4,
+      "name": "Cinema Addicted",
+      "privilege": "Cinema Addicted or above would never be deleted if parked.",
+      "interval": "P8W",
+      "downloaded": "120GB",
+      "ratio": 1.55
+    },
+    {
+      "id": 5,
+      "name": "Film Critic",
+      "privilege": "Can view torrent structure and can set an userbar. Film Critic or above would never be deleted when parked.",
+      "interval": "P15W",
+      "downloaded": "300GB",
+      "ratio": 2.05
+    },
+    {
+      "id": 6,
+      "name": "VIP",
+      "groupType": "vip"
+    },
+    {
+      "id": 7,
+      "name": "Uploader",
+      "groupType": "manager",
+      "privilege": "Can upload torrents, view anonymous uploaders and view banned torrents."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "name": "Monikadesign",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "新用户默认等级;可以正常下载/上传，访问论坛"
+    },
+    {
+      "id": 2,
+      "name": "PowerUser",
+      "privilege": "访问邀请区",
+      "interval": "P1M",
+      "uploaded": "1TiB"
+    },
+    {
+      "id": 3,
+      "name": "SuperUser",
+      "privilege": "访问邀请区",
+      "interval": "P2M",
+      "uploaded": "2TiB"
+    },
+    {
+      "id": 4,
+      "name": "ExtremeUser",
+      "privilege": "自动通过候选 调整隐私设置 访问邀请区",
+      "interval": "P3M",
+      "uploaded": "5TiB"
+    },
+    {
+      "id": 5,
+      "name": "InsaneUser",
+      "privilege": "自动通过候选 调整隐私设置 访问邀请区",
+      "interval": "P6M",
+      "uploaded": "10TiB"
+    },
+    {
+      "id": 6,
+      "name": "Veteran",
+      "privilege": "个人全局双倍上传 自动通过候选 调整隐私设置 访问邀请区",
+      "interval": "P12M",
+      "uploaded": "15TiB"
+    },
+    {
+      "id": 7,
+      "name": "Seeder",
+      "groupType": "user",
+      "privilege": "自动通过候选 调整隐私设置 访问邀请区",
+      "interval": "P1M",
+      "seedingSize": "3TiB",
+      "averageSeedingTime": "P30D"
+    },
+    {
+      "id": 8,
+      "name": "Archivist",
+      "privilege": "个人全局双倍上传 自动通过候选 调整隐私设置 访问邀请区",
+      "interval": "P3M",
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P60D"
+    }
+  ]
+}

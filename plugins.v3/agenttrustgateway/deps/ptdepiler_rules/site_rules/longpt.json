@@ -1,0 +1,87 @@
+{
+  "name": "LongPT",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "鹰角龙",
+      "privilege": "新用户的默认级别"
+    },
+    {
+      "id": 1,
+      "name": "甲龙",
+      "privilege": "得到一个邀请名额；可以直接发布种子；可以查看NFO文档；可以查看用户列表；可以请求续种；可以发送邀请；可以查看排行榜；可以查看其它用户的种子历史(如果用户隐私等级未设置为\"强\")；可以删除自己上传的字幕。",
+      "interval": "P4W",
+      "downloaded": "200GB",
+      "ratio": 1.5,
+      "seedingBonus": 40000
+    },
+    {
+      "id": 2,
+      "name": "迅猛龙",
+      "privilege": "迅猛龙及以上用户封存账号后不会被删除。",
+      "interval": "P8W",
+      "downloaded": "400GB",
+      "ratio": 2.5,
+      "seedingBonus": 80000
+    },
+    {
+      "id": 3,
+      "name": "双嵴龙",
+      "privilege": "得到一个邀请名额；可以在做种/下载/发布的时候选择匿名模式。",
+      "interval": "P20W",
+      "downloaded": "800GB",
+      "ratio": 3.5,
+      "seedingBonus": 150000
+    },
+    {
+      "id": 4,
+      "name": "神翼龙",
+      "privilege": "可以查看普通日志。",
+      "interval": "P30W",
+      "downloaded": "1TB",
+      "ratio": 5,
+      "seedingBonus": 250000
+    },
+    {
+      "id": 5,
+      "name": "棘龙",
+      "isKept": true,
+      "privilege": "得到一个邀请名额；可以查看其它用户的评论、帖子历史。棘龙及以上用户会永远保留账号。",
+      "interval": "P50W",
+      "downloaded": "2TB",
+      "ratio": 6,
+      "seedingBonus": 400000
+    },
+    {
+      "id": 6,
+      "name": "泰坦巨龙",
+      "isKept": true,
+      "privilege": "得到一个邀请名额；可以更新过期的外部信息；可以查看Extreme User论坛。",
+      "interval": "P70W",
+      "downloaded": "3TB",
+      "ratio": 7,
+      "seedingBonus": 700000
+    },
+    {
+      "id": 7,
+      "name": "沧龙",
+      "isKept": true,
+      "privilege": "得到两个邀请名额。",
+      "interval": "P80W",
+      "downloaded": "4TB",
+      "ratio": 8,
+      "seedingBonus": 1200000
+    },
+    {
+      "id": 8,
+      "name": "霸王龙",
+      "isKept": true,
+      "privilege": "得到三个邀请名额。",
+      "interval": "P130W",
+      "downloaded": "5TB",
+      "ratio": 9,
+      "seedingBonus": 1600000
+    }
+  ]
+}

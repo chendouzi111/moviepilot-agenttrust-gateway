@@ -1,0 +1,59 @@
+{
+  "name": "ShareIsland",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "4下载槽",
+      "ratio": 0.4
+    },
+    {
+      "id": 2,
+      "name": "ShareUser",
+      "privilege": "8下载槽",
+      "interval": "P1M",
+      "uploaded": "1TiB"
+    },
+    {
+      "id": 3,
+      "name": "SuperUser",
+      "privilege": "10下载槽",
+      "interval": "P2M",
+      "uploaded": "5TiB"
+    },
+    {
+      "id": 4,
+      "name": "ExtremeUser",
+      "privilege": "自动通过候选 无限下载槽",
+      "interval": "P3M",
+      "uploaded": "20TiB"
+    },
+    {
+      "id": 5,
+      "name": "InsaneUser",
+      "interval": "P6M",
+      "uploaded": "50TiB"
+    },
+    {
+      "id": 6,
+      "name": "Veteran",
+      "interval": "P12M",
+      "uploaded": "100TiB"
+    },
+    {
+      "id": 7,
+      "name": "ShareArchivist",
+      "interval": "P1M",
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P30D"
+    },
+    {
+      "id": 8,
+      "name": "Seeder",
+      "interval": "P3M",
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P60D"
+    }
+  ]
+}

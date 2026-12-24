@@ -1,0 +1,17 @@
+{
+  "name": "GayTorrent.ru",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User"
+    },
+    {
+      "id": 2,
+      "name": "PowerUser",
+      "interval": "P28D",
+      "uploaded": "40GB",
+      "ratio": 1.05
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "name": "OnlyEncodes+",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Leech",
+      "privilege": "无限下载槽 上传种子"
+    },
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "无限下载槽 上传种子",
+      "ratio": 0.4
+    },
+    {
+      "id": 2,
+      "name": "Explorer",
+      "privilege": "无限下载槽 上传种子",
+      "interval": "P1M",
+      "uploaded": "1TiB",
+      "ratio": 0.4
+    },
+    {
+      "id": 3,
+      "name": "Trailblazer",
+      "privilege": "无限下载槽 上传种子 发送邀请",
+      "interval": "P2M",
+      "uploaded": "5TiB",
+      "ratio": 0.4,
+      "seedingSize": "100GiB"
+    },
+    {
+      "id": 4,
+      "name": "Adventurer",
+      "privilege": "无限下载槽 上传种子 发送邀请",
+      "interval": "P3M",
+      "uploaded": "20TiB",
+      "ratio": 0.4,
+      "seedingSize": "100GiB"
+    },
+    {
+      "id": 5,
+      "name": "Legendary",
+      "privilege": "无限下载槽 上传种子 发送邀请",
+      "interval": "P6M",
+      "uploaded": "50TiB",
+      "ratio": 0.4,
+      "seedingSize": "100GiB"
+    },
+    {
+      "id": 6,
+      "name": "Eternal",
+      "privilege": "无限下载槽 上传种子 发送邀请 免疫HR",
+      "interval": "P1M",
+      "uploaded": "1TiB",
+      "ratio": 0.4,
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P1M"
+    },
+    {
+      "id": 7,
+      "name": "Ascendan",
+      "privilege": "无限下载槽 上传种子 发送邀请 免疫HR 站免",
+      "interval": "P1Y",
+      "uploaded": "100TiB",
+      "ratio": 0.4,
+      "seedingSize": "100GiB"
+    },
+    {
+      "id": 8,
+      "name": "Video Virtuoso",
+      "privilege": "无限下载槽 上传种子 发送邀请 免疫HR 站免",
+      "interval": "P3M",
+      "uploaded": "1TiB",
+      "ratio": 0.4,
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P2M"
+    },
+    {
+      "id": 9,
+      "name": "Encode Lover",
+      "privilege": "无限下载槽 上传种子 发送邀请 免疫HR 站免 2x上传",
+      "interval": "P6M",
+      "uploaded": "1TiB",
+      "ratio": 0.4,
+      "seedingSize": "20TiB",
+      "averageSeedingTime": "P3M"
+    },
+    {
+      "id": 10,
+      "name": "BeachBum",
+      "privilege": "无限下载槽 上传种子 发送邀请 免疫HR 站免 2x上传",
+      "interval": "P2M",
+      "uploaded": "100TiB",
+      "ratio": 1,
+      "seedingSize": "20TiB",
+      "averageSeedingTime": "P6D"
+    },
+    {
+      "id": 11,
+      "name": "OnlyKings",
+      "privilege": "无限下载槽 上传种子 发送邀请 免疫HR 站免 2x上传",
+      "interval": "P3M",
+      "uploaded": "1TiB",
+      "ratio": 1,
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P2M",
+      "uploads": 35
+    },
+    {
+      "id": 12,
+      "name": "OnlyCoinSpender",
+      "privilege": "无限下载槽 上传种子 发送邀请 免疫HR 站免 2x上传",
+      "interval": "P1Y",
+      "uploaded": "908.59TiB",
+      "ratio": 1,
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P2D7H33M20S"
+    }
+  ]
+}

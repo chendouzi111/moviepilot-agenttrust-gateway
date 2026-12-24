@@ -1,0 +1,32 @@
+{
+  "name": "HD-Torrents",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "HD Newbie",
+      "privilege": "Can access \"Index\", \"Torrents\", \"Donate\", \"Requests\", \"Subtitles\", \"Forum\""
+    },
+    {
+      "id": 2,
+      "name": "HD Maniac",
+      "privilege": "Gain access to \"Top 10\"",
+      "uploaded": "50GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 3,
+      "name": "HD Monster",
+      "privilege": "Gain access to \"Tracker Info\", \"Invites\" section of the forums",
+      "uploaded": "250GB",
+      "ratio": 2
+    },
+    {
+      "id": 4,
+      "name": "HD Daemon",
+      "privilege": "Gain access to \"Users\"",
+      "uploaded": "1TB",
+      "ratio": 4
+    }
+  ]
+}

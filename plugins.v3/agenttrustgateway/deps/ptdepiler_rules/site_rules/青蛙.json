@@ -1,0 +1,221 @@
+{
+  "name": "青蛙",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 0,
+      "name": "Peasant",
+      "nameAka": [
+        "青蛙卵"
+      ],
+      "groupType": "user",
+      "privilege": "因为分享率过低而被降级的用户。如果不在一定时间内提升分享率，账号会被禁用。"
+    },
+    {
+      "id": 1,
+      "name": "User",
+      "nameAka": [
+        "蝌蚪"
+      ],
+      "groupType": "user",
+      "privilege": "新用户的默认级别。"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "nameAka": [
+        "幼蛙"
+      ],
+      "groupType": "user",
+      "privilege": "得到1个邀请名额；拥有网站基本权限，请自行探索。",
+      "interval": "P5W",
+      "alternative": [
+        {
+          "seedingBonus": 40000,
+          "ratio": 1,
+          "uploads": 50
+        },
+        {
+          "seedingBonus": 40000,
+          "ratio": [
+            1,
+            4
+          ],
+          "downloaded": 161061273600
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Elite User",
+      "nameAka": [
+        "成蛙"
+      ],
+      "groupType": "user",
+      "privilege": "得到2个邀请名额；封存账号后不会被删除。",
+      "interval": "P16W",
+      "alternative": [
+        {
+          "seedingBonus": 70000,
+          "ratio": 1,
+          "uploads": 120
+        },
+        {
+          "seedingBonus": 80000,
+          "ratio": [
+            1,
+            4.5
+          ],
+          "downloaded": 322122547200
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Crazy User",
+      "nameAka": [
+        "妙蛙种子"
+      ],
+      "groupType": "user",
+      "privilege": "得到3个邀请名额；可以在做种/下载/发布的时候选择匿名模式。",
+      "interval": "P25W",
+      "alternative": [
+        {
+          "seedingBonus": 90000,
+          "ratio": 1,
+          "uploads": 200
+        },
+        {
+          "seedingBonus": 160000,
+          "ratio": [
+            1,
+            5
+          ],
+          "downloaded": 1099511627776
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "nameAka": [
+        "妙蛙草"
+      ],
+      "groupType": "user",
+      "privilege": "得到3个邀请名额；可以查看普通日志。",
+      "interval": "P36W",
+      "alternative": [
+        {
+          "seedingBonus": 150000,
+          "ratio": 1,
+          "uploads": 300
+        },
+        {
+          "seedingBonus": 320000,
+          "ratio": [
+            1,
+            5.5
+          ],
+          "downloaded": 2199023255552
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Veteran User",
+      "nameAka": [
+        "妙蛙花"
+      ],
+      "groupType": "user",
+      "isKept": true,
+      "privilege": "得到4个邀请名额；可以查看其它用户的评论、帖子历史。Veteran User及以上用户会永远保留账号。",
+      "interval": "P52W",
+      "alternative": [
+        {
+          "seedingBonus": 200000,
+          "ratio": 1,
+          "uploads": 500
+        },
+        {
+          "seedingBonus": 640000,
+          "ratio": [
+            1,
+            6
+          ],
+          "downloaded": 4398046511104
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Extreme User",
+      "nameAka": [
+        "mega妙蛙花"
+      ],
+      "groupType": "user",
+      "isKept": true,
+      "privilege": "得到4个邀请名额；可以更新过期的外部信息。",
+      "interval": "P60W",
+      "alternative": [
+        {
+          "seedingBonus": 280000,
+          "ratio": 1,
+          "uploads": 650
+        },
+        {
+          "seedingBonus": 1280000,
+          "ratio": [
+            1,
+            6.5
+          ],
+          "downloaded": 8796093022208
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Ultimate User",
+      "nameAka": [
+        "极巨化妙蛙花"
+      ],
+      "groupType": "user",
+      "isKept": true,
+      "privilege": "得到5个邀请名额。",
+      "interval": "P100W",
+      "alternative": [
+        {
+          "seedingBonus": 400000,
+          "ratio": 1,
+          "uploads": 800
+        },
+        {
+          "seedingBonus": 2560000,
+          "ratio": [
+            1,
+            7
+          ],
+          "downloaded": 17592186044416
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "SVIP",
+      "nameAka": [
+        "闪光妙蛙花"
+      ],
+      "groupType": "user",
+      "isKept": true,
+      "privilege": "网站元老用户，和VIP权限完全相同，免除自动降级，但计算下载量。"
+    },
+    {
+      "id": 100,
+      "name": "VIP",
+      "nameAka": [
+        "贵宾"
+      ],
+      "groupType": "vip",
+      "privilege": "和SVIP权限完全相同，免除自动降级，且不计算下载量。"
+    }
+  ]
+}

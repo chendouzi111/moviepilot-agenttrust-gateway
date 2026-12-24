@@ -1,0 +1,69 @@
+{
+  "name": "Cinematik",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "2下载槽"
+    },
+    {
+      "id": 2,
+      "name": "CineNovice",
+      "privilege": "10下载槽",
+      "interval": "P30D",
+      "uploaded": "1TiB",
+      "ratio": 0.95
+    },
+    {
+      "id": 3,
+      "name": "FilmEnthusiast",
+      "privilege": "15下载槽 访问邀请区",
+      "interval": "P60D",
+      "uploaded": "5TiB",
+      "ratio": 1.05
+    },
+    {
+      "id": 4,
+      "name": "FilmScholar",
+      "privilege": "20下载槽 访问邀请区",
+      "interval": "P90D",
+      "uploaded": "10TiB",
+      "ratio": 1.2
+    },
+    {
+      "id": 5,
+      "name": "CineExpert",
+      "privilege": "25下载槽 访问邀请区 发送邀请",
+      "interval": "P180D",
+      "uploaded": "50TiB",
+      "ratio": 1.5
+    },
+    {
+      "id": 6,
+      "name": "CinemaSage",
+      "privilege": "30下载槽 访问邀请区 发送邀请",
+      "interval": "P365D",
+      "uploaded": "100TiB",
+      "ratio": 2
+    },
+    {
+      "id": 7,
+      "name": "CineSeeder",
+      "privilege": "50下载槽 访问邀请区 发送邀请 Personalised HnR management by staff",
+      "interval": "P60D",
+      "ratio": 1,
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P60D"
+    },
+    {
+      "id": 8,
+      "name": "FilmArchivist",
+      "privilege": "1000下载槽 访问邀请区 发送邀请 免疫HR 双倍上传 可以访问FilmArchivist论坛",
+      "interval": "P90D",
+      "ratio": 1,
+      "seedingSize": "20TiB",
+      "averageSeedingTime": "P90D"
+    }
+  ]
+}

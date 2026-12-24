@@ -1,0 +1,64 @@
+{
+  "name": "DesiGaane",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "None"
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "privilege": "Invites",
+      "interval": "P1W",
+      "uploaded": "10B",
+      "ratio": 0.6
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "privilege": "",
+      "interval": "P2W",
+      "uploaded": "25GB",
+      "ratio": 0.65,
+      "uploads": 5
+    },
+    {
+      "id": 4,
+      "name": "Elite",
+      "privilege": "",
+      "interval": "P4W",
+      "uploaded": "100GB",
+      "ratio": 0.65,
+      "uploads": 50
+    },
+    {
+      "id": 5,
+      "name": "Torrent Master",
+      "privilege": "",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 0.65,
+      "uploads": 500
+    },
+    {
+      "id": 6,
+      "name": "Power TM",
+      "privilege": "",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 0.65,
+      "uploads": 500
+    },
+    {
+      "id": 7,
+      "name": "Elite TM",
+      "privilege": "",
+      "interval": "P8W",
+      "uploaded": "500GB",
+      "ratio": 0.65,
+      "uploads": 500
+    }
+  ]
+}

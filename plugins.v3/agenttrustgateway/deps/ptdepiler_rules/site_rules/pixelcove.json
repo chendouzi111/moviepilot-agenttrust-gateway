@@ -1,0 +1,46 @@
+{
+  "name": "PixelCove",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User"
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "interval": "P1W",
+      "uploaded": "50GB",
+      "ratio": 0.75,
+      "posts": 25
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "privilege": "See the uploader of a torrent.",
+      "interval": "P12W",
+      "uploaded": "150GB",
+      "ratio": 1.25,
+      "uploads": 1,
+      "posts": 50
+    },
+    {
+      "id": 4,
+      "name": "Master",
+      "interval": "P24W",
+      "uploaded": "500GB",
+      "ratio": 0.75,
+      "uploads": 10,
+      "posts": 75
+    },
+    {
+      "id": 5,
+      "name": "Elite",
+      "interval": "P48W",
+      "uploaded": "1TB",
+      "ratio": 0.75,
+      "uploads": 25,
+      "posts": 150
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "KaraGarga",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Power User",
+      "interval": "P13W",
+      "uploaded": "50GB",
+      "ratio": 1.05
+    }
+  ]
+}

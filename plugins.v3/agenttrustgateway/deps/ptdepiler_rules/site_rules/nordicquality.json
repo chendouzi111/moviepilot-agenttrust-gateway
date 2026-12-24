@@ -1,0 +1,62 @@
+{
+  "name": "NordicQuality",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "4下载槽 上传种子 发送邀请",
+      "ratio": 0.4
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "privilege": "10下载槽 上传种子 发送邀请",
+      "interval": "P1M",
+      "uploaded": "250GiB",
+      "ratio": 1
+    },
+    {
+      "id": 3,
+      "name": "Super User",
+      "privilege": "25下载槽 上传种子 发送邀请",
+      "interval": "P2M",
+      "uploaded": "750GiB",
+      "ratio": 1.2
+    },
+    {
+      "id": 4,
+      "name": "Extreme User",
+      "privilege": "35下载槽 上传种子 发送邀请",
+      "interval": "P3M",
+      "uploaded": "4TiB",
+      "ratio": 1.4
+    },
+    {
+      "id": 5,
+      "name": "Insane User",
+      "privilege": "50下载槽 上传种子 发送邀请",
+      "interval": "P6M",
+      "uploaded": "15TiB",
+      "ratio": 1.5
+    },
+    {
+      "id": 6,
+      "name": "Super Seeder",
+      "groupType": "user",
+      "privilege": "50下载槽 上传种子 发送邀请 免疫HR",
+      "ratio": 1,
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P1W"
+    },
+    {
+      "id": 7,
+      "name": "Torrent King",
+      "groupType": "user",
+      "privilege": "50下载槽 上传种子 发送邀请 不计算下载量 免疫HR",
+      "ratio": 1,
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P4W"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "HDBits",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "1080i",
+      "privilege": "You can view NFOs and request reseeds on poorly seeded torrents.",
+      "interval": "P4W",
+      "downloaded": "30GB",
+      "ratio": 0.95
+    },
+    {
+      "id": 2,
+      "name": "1080p",
+      "privilege": "As 1080i",
+      "interval": "P4W",
+      "downloaded": "500GB",
+      "ratio": 1.4
+    },
+    {
+      "id": 3,
+      "name": "UHD",
+      "privilege": "As 1080i",
+      "interval": "P4W",
+      "downloaded": "500GB",
+      "ratio": 2.5
+    }
+  ]
+}

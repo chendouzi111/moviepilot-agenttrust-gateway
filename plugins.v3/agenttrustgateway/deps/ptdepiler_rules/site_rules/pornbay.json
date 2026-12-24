@@ -1,0 +1,54 @@
+{
+  "name": "Pornbay",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Apprentice",
+      "privilege": "can upload torrents;  can access forums;  can make bookmarks;  can create collages;  can use the notifications system;  can create polls in the forums;  can bump threads in the forums;  can set forum signature (up to 128 characters);  can access site statistics"
+    },
+    {
+      "id": 2,
+      "name": "User",
+      "privilege": "can use upload templates;  can add and vote on tags;  can add multiple tags at once",
+      "interval": "P1W",
+      "uploaded": "10GB",
+      "ratio": 0.7
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "privilege": "can access top 10 lists;  can create and vote in Requests;  can set torrent footer (800 px);  can set forum signature (up to 256 characters)",
+      "interval": "P4W",
+      "uploaded": "25GB",
+      "ratio": 1.05
+    },
+    {
+      "id": 4,
+      "name": "Expert User",
+      "privilege": "can access the Invites Forum",
+      "interval": "P8W",
+      "uploaded": "100GB",
+      "ratio": 1.05,
+      "uploads": 25
+    },
+    {
+      "id": 5,
+      "name": "Super User",
+      "privilege": "can download zips of torrent files (from collages, and user pages);  can create public upload templates;  can set forum signature (up to 512 characters)",
+      "interval": "P13W",
+      "uploaded": "1TB",
+      "ratio": 1.05,
+      "uploads": 50
+    },
+    {
+      "id": 6,
+      "name": "Fapinator",
+      "privilege": "can set forum signature (up to 1024 characters)",
+      "interval": "P26W",
+      "uploaded": "10TB",
+      "ratio": 1.05,
+      "uploads": 250
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "BakaBT",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User"
+    },
+    {
+      "id": 2,
+      "name": "Power User",
+      "privilege": "View peer lists & report torrents; Access to RSS; Can make up to 5 torrent offers simultaneously.",
+      "downloaded": "25GB",
+      "ratio": 0.5,
+      "seedingSize": "25GB"
+    }
+  ]
+}

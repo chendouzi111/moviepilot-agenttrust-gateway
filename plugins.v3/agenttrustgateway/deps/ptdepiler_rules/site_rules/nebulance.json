@@ -1,0 +1,75 @@
+{
+  "name": "Nebulance",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Colonial"
+    },
+    {
+      "id": 2,
+      "name": "Ensign",
+      "privilege": "Access to recruitment forum",
+      "interval": "P4W",
+      "uploaded": "100GB",
+      "bonus": 100000,
+      "snatches": 100
+    },
+    {
+      "id": 3,
+      "name": "Flattop",
+      "privilege": "Can add tags",
+      "interval": "P8W",
+      "uploaded": "250GB",
+      "bonus": 250000,
+      "snatches": 250
+    },
+    {
+      "id": 4,
+      "name": "Nugget",
+      "privilege": "Can view uploaders; Can edit own torrents after edit timelock",
+      "interval": "P16W",
+      "uploaded": "500GB",
+      "bonus": 500000,
+      "snatches": 500
+    },
+    {
+      "id": 5,
+      "name": "Raptor",
+      "interval": "P32W",
+      "uploaded": "1TB",
+      "bonus": 850000,
+      "snatches": 1000
+    },
+    {
+      "id": 6,
+      "name": "Viper",
+      "privilege": "Can download multiple torrents at once aka (DownThemAll)",
+      "interval": "P64W",
+      "uploaded": "2.5TB",
+      "bonus": 2500000,
+      "uploads": 50,
+      "snatches": 2500
+    },
+    {
+      "id": 7,
+      "name": "Orion",
+      "privilege": "Can view ratio; Can view downloaded",
+      "interval": "P100W",
+      "uploaded": "8.5TB",
+      "bonus": 3000000,
+      "uploads": 150,
+      "snatches": 8500
+    },
+    {
+      "id": 8,
+      "name": "Valkyrie",
+      "privilege": "Can view the site stats page; Can use advanced bbcode tags",
+      "interval": "P150W",
+      "uploaded": "100TB",
+      "bonus": 250000000,
+      "uploads": 300,
+      "snatches": 35000
+    }
+  ]
+}

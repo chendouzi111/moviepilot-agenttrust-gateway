@@ -1,0 +1,45 @@
+{
+  "name": "CGPeers",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User"
+    },
+    {
+      "id": 2,
+      "name": "Member",
+      "privilege": "Access Top 10; Can (anonymously) upload torrents; Can make requests",
+      "interval": "P4W",
+      "uploaded": "100GiB",
+      "ratio": 1
+    },
+    {
+      "id": 3,
+      "name": "Power User",
+      "privilege": "Can view advanced site stats.",
+      "interval": "P20W",
+      "uploaded": "500GiB",
+      "ratio": 2,
+      "uploads": 5
+    },
+    {
+      "id": 4,
+      "name": "Elite",
+      "privilege": "Can download multiple torrents at once. Can delete tags. Can view torrent peerlists.",
+      "interval": "P52W",
+      "uploaded": "2TiB",
+      "ratio": 4,
+      "uploads": 50
+    },
+    {
+      "id": 5,
+      "name": "Legend",
+      "privilege": "Can have a personal collage. Can create collages.",
+      "interval": "P260W",
+      "uploaded": "100TiB",
+      "ratio": 4,
+      "uploads": 100
+    }
+  ]
+}

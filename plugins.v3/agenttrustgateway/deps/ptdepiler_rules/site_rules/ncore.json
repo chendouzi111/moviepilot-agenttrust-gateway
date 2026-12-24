@@ -1,0 +1,33 @@
+{
+  "name": "nCore",
+  "is_dead": false,
+  "levels": [
+    {
+      "id": 1,
+      "name": "Felhasználó"
+    },
+    {
+      "id": 2,
+      "name": "Tag",
+      "interval": "P26W",
+      "uploaded": "250GB"
+    },
+    {
+      "id": 3,
+      "name": "Elite",
+      "interval": "P52W",
+      "uploaded": "1TB"
+    },
+    {
+      "id": 4,
+      "name": "Legend",
+      "interval": "P52W",
+      "uploaded": "1TB"
+    },
+    {
+      "id": 5,
+      "name": "VAGY",
+      "uploaded": "10TB"
+    }
+  ]
+}

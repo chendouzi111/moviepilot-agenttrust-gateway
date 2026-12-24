@@ -1,0 +1,72 @@
+{
+  "name": "FearNoPeer",
+  "is_dead": true,
+  "levels": [
+    {
+      "id": 1,
+      "name": "User",
+      "privilege": "新用户默认等级；下载队列10个，可以发布种子"
+    },
+    {
+      "id": 2,
+      "name": "PowerUser",
+      "privilege": "下载队列20个，可以发布种子，可以寄出邀请",
+      "interval": "P1M",
+      "uploaded": "1TiB"
+    },
+    {
+      "id": 3,
+      "name": "SuperUser",
+      "privilege": "下载队列30个，直接发布种子，可以寄出邀请",
+      "interval": "P2M",
+      "uploaded": "5TiB"
+    },
+    {
+      "id": 4,
+      "name": "ExtremeUser",
+      "privilege": "下载队列40个，直接发布种子，可以寄出邀请",
+      "interval": "P3M",
+      "uploaded": "20TiB"
+    },
+    {
+      "id": 5,
+      "name": "InsaneUser",
+      "privilege": "下载队列50个，直接发布种子，可以寄出邀请",
+      "interval": "P6M",
+      "uploaded": "50TiB"
+    },
+    {
+      "id": 6,
+      "name": "Seeder",
+      "privilege": "下载队列60个，直接发布种子，可以寄出邀请，可以无视H&R",
+      "interval": "P1M",
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P30D"
+    },
+    {
+      "id": 7,
+      "name": "Curator",
+      "privilege": "下载队列60个，直接发布种子，可以寄出邀请，可以无视H&R",
+      "interval": "P2M",
+      "seedingSize": "10TiB",
+      "averageSeedingTime": "P60D"
+    },
+    {
+      "id": 8,
+      "name": "Veteran",
+      "privilege": "下载队列60个，直接发布种子，可以寄出邀请，可以无视H&R",
+      "interval": "P12M",
+      "uploaded": "100TiB",
+      "seedingSize": "5TiB",
+      "averageSeedingTime": "P30D"
+    },
+    {
+      "id": 9,
+      "name": "Archivist",
+      "privilege": "下载队列60个，直接发布种子，可以寄出邀请，可以无视H&R，双倍上传",
+      "interval": "P3M",
+      "seedingSize": "20TiB",
+      "averageSeedingTime": "P90D"
+    }
+  ]
+}
