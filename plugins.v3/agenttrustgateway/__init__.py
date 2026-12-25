@@ -79,7 +79,7 @@ class AgentTrustGateway(_PluginBase):
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.4.0"
+    plugin_version = "1.5.0"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -196,8 +196,10 @@ class AgentTrustGateway(_PluginBase):
         self._esa_enabled = bool(esa_enabled)
         self._aliyun_ak = str(config.get("aliyun_access_key_id") or "").strip()
         self._aliyun_sk = str(config.get("aliyun_access_key_secret") or "").strip()
-        self._ddns_domain = str(config.get("ddns_domain") or "").strip().lower()
-        self._origin_domain = str(config.get("origin_domain") or "").strip().lower()
+        # 表单只填一个「网关访问域名」；实际 AAAA 回源子域名自动派生
+        gateway_domain = str(config.get("gateway_domain") or config.get("origin_domain") or config.get("ddns_domain") or "").strip().lower().strip(".")
+        self._origin_domain = gateway_domain
+        self._ddns_domain = self._derive_ddns_domain(gateway_domain)
         try:
             self._origin_port = int(config.get("origin_port") or 3000)
         except (TypeError, ValueError):
@@ -1699,6 +1701,18 @@ class AgentTrustGateway(_PluginBase):
             return ""
         return str(addr)
 
+    @staticmethod
+    def _derive_ddns_domain(domain: str) -> str:
+        """由「网关访问域名」自动派生 ESA 回源用的隐藏子域名（如 gw.example.com -> gw-origin.example.com）。"""
+        value = str(domain or "").strip().lower().strip(".")
+        if not value:
+            return ""
+        labels = value.split(".")
+        if len(labels) >= 3:
+            first = f"{labels[0][:55]}-origin"
+            return first + "." + ".".join(labels[1:])
+        return "origin." + value
+
     def _read_ipv6(self) -> str:
         try:
             with open(self._ipv6_file, "r") as f:
@@ -2019,6 +2033,63 @@ class AgentTrustGateway(_PluginBase):
             logger.warning(f"微信直连网关版：ESA 同步失败：{error}")
 
 
+    def _ipv6_page_component(self) -> Dict[str, Any]:
+        """插件页显示当前使用的 IPv6、来源线路，以及两条线路各自获取到的地址。"""
+        state = self.get_data("esa_state") or {}
+        probe = self.get_data("ipv6_probe_state") or {}
+        if not isinstance(state, dict):
+            state = {}
+        if not isinstance(probe, dict):
+            probe = {}
+        current = self._valid_global_ipv6(state.get("ipv6") or probe.get("confirmed") or "")
+        source = str(state.get("ipv6_source") or probe.get("last_source") or "none").strip().lower()
+        source_labels = {"speedtest": "线路一（容器内测速站）", "file": "线路二（IPv6 文件）", "none": "未获取"}
+        source_label = source_labels.get(source, "未知")
+        badge_color = {"speedtest": "#2563eb", "file": "#d97706", "none": "#6b7280"}.get(source, "#6b7280")
+        badge = {"speedtest": "线路一", "file": "线路二", "none": "未获取"}.get(source, "未知")
+        line1_ip = self._valid_global_ipv6(probe.get("last_ip") or "")
+        line1_error = str(probe.get("last_error") or "").strip()
+        line1_text = line1_ip or ("失败：" + line1_error if line1_error else "尚未探测")
+        line2_ip = self._read_ipv6()
+        line2_text = line2_ip or f"未读取到（{self._ipv6_file}）"
+        pending = self._valid_global_ipv6(probe.get("pending_ipv6") or "")
+        pending_since = float(probe.get("pending_since") or 0)
+        pending_text = ""
+        if pending and pending != current:
+            pending_text = f"待稳定确认：{pending}" + (f"（已观察 {max(0, int(time.time() - pending_since))} 秒）" if pending_since else "")
+        ts = state.get("last_ok") or state.get("last_attempt") or probe.get("last_probe")
+        try:
+            last_text = datetime.fromtimestamp(float(ts)).strftime("%Y-%m-%d %H:%M:%S") if ts else "-"
+        except Exception:
+            last_text = "-"
+        rows = [
+            ("当前使用地址", current or "尚未获取到 IPv6"),
+            ("获取线路", source_label),
+            ("线路一（测速站）", line1_text),
+            ("线路二（IPv6 文件）", line2_text),
+            ("最近检测时间", last_text),
+        ]
+        if pending_text:
+            rows.append(("新地址状态", pending_text))
+        last_error = str(state.get("error") or "").strip()
+        if last_error:
+            rows.append(("最近同步错误", last_error))
+        rows_html = "".join(
+            f'<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed rgba(120,100,180,.16);font-size:12px;">'
+            f'<div style="width:112px;color:#6b7280;flex-shrink:0;">{html.escape(k)}</div>'
+            f'<div style="color:#1f2937;word-break:break-all;">{html.escape(str(v))}</div></div>'
+            for k, v in rows
+        )
+        card = (
+            '<div style="margin:10px 0 6px;border:1px solid #dbeafe;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 16px rgba(37,99,235,.08);">'
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:linear-gradient(135deg,#eff6ff,#f5f0ff);">'
+            '<div><div style="font-size:15px;font-weight:800;color:#1e3a8a;">🌐 IPv6 地址（双线路）</div>'
+            '<div style="margin-top:2px;font-size:11px;color:#6b7280;">当前地址及获取线路（线路一优先，失败自动走线路二）</div></div>'
+            f'<div style="flex-shrink:0;padding:5px 11px;border-radius:999px;background:{badge_color}18;color:{badge_color};font-size:12px;font-weight:700;">{html.escape(badge)}</div></div>'
+            f'<div style="padding:10px 16px 12px;">{rows_html}</div></div>'
+        )
+        return {"component": "div", "html": card}
+
     def _cert_page_component(self) -> Dict[str, Any]:
         """生成插件页的免费 SSL 证书状态卡片与手动续签按钮。"""
         record = self.get_data("ssl_cert") or {}
@@ -2035,7 +2106,7 @@ class AgentTrustGateway(_PluginBase):
         last_error = str(record.get("last_error") or "")
         if not configured:
             badge, badge_color = "未配置", "#6b7280"
-            summary = "填写阿里云 AccessKey、DDNS 域名和回源域名后，将自动申请免费 SSL 证书。"
+            summary = "填写阿里云 AccessKey 和网关访问域名后，将自动申请免费 SSL 证书。"
         elif record.get("cert_id"):
             if days_num is not None and days_num <= 0:
                 badge, badge_color = "已过期", "#dc2626"
@@ -2135,8 +2206,7 @@ class AgentTrustGateway(_PluginBase):
             "esa_enabled": False,
             "aliyun_access_key_id": "",
             "aliyun_access_key_secret": "",
-            "ddns_domain": "",
-            "origin_domain": "",
+            "gateway_domain": self._origin_domain,
             "origin_port": 3000,
             "ipv6_file": "/config/relay-allinone-host-ipv6.txt",
             "ssl_auto_enabled": True,
@@ -2203,58 +2273,52 @@ class AgentTrustGateway(_PluginBase):
                         "props": {
                             "model": "esa_enabled",
                             "label": "启用 ESA 自动配置（默认关闭）",
-                            "hint": "开启后显示阿里云 AccessKey、DDNS/回源域名、自动证书等配置；关闭时不显示且不运行任何 ESA 功能",
+                            "hint": "打开后立即显示阿里云 AccessKey、网关访问域名、回源端口、自动证书等配置；关闭后隐藏且不运行任何 ESA 功能",
                             "persistent-hint": True,
                         },
                     }],
                 }],
             })
-            if self._esa_enabled:
-                def field(model, label, placeholder="", field_type="text", hint=None):
-                    props = {"model": model, "label": label, "placeholder": placeholder, "type": field_type}
-                    if hint:
-                        props["hint"] = hint
-                        props["persistent-hint"] = True
-                    return {"component": "VCol", "props": {"cols": 12, "md": 6}, "content": [{"component": "VTextField", "props": props}]}
-                content.append({
-                    "component": "VRow",
-                    "content": [
-                        field("aliyun_access_key_id", "阿里云 AccessKey ID", "LTAI..."),
-                        field("aliyun_access_key_secret", "阿里云 AccessKey Secret", "填写后自动配置 ESA/DDNS", "password"),
-                        field("ddns_domain", "DDNS 域名", "nas.example.com"),
-                        field("origin_domain", "回源/小程序访问域名", "mp.example.com"),
-                        field("origin_port", "回源端口", "3000", hint="MoviePilot 对外端口，默认 3000"),
-                        field("ipv6_file", "宿主 IPv6 文件（回退）", "/config/relay-allinone-host-ipv6.txt", "text", "优先容器内每 10 分钟从测速站获取当前出口 IPv6；测速站失败时才读取此文件"),
-                        field("ssl_renew_days", "证书提前续签天数", "30", "number", "证书到期前多少天自动申请续签（1-90，建议 30）"),
-                        {
-                            "component": "VCol",
-                            "props": {"cols": 12, "md": 6},
-                            "content": [{
-                                "component": "VSwitch",
-                                "props": {
-                                    "model": "ssl_auto_enabled",
-                                    "label": "自动申请 / 自动续签免费 SSL 证书",
-                                    "hint": "配置阿里云密钥、DDNS 域名、回源域名后，自动创建 ESA 解析/回源并申请 Let's Encrypt 免费证书",
-                                    "persistent-hint": True,
-                                },
-                            }],
-                        },
-                    ],
-                })
-                content.append({
-                    "component": "VAlert",
-                    "props": {
-                        "type": "info",
-                        "variant": "tonal",
-                        "text": "ESA 自动配置：保存阿里云 AccessKey ID/Secret、DDNS 域名和回源域名后，插件会自动维护 AAAA 解析、CNAME 接入所需的阿里云 DNS CNAME 与回源规则，并自动申请免费 SSL 证书。IPv6 采用双通道：优先容器内每 10 分钟从测速站获取当前出口 IPv6，失败时回退宿主 IPv6 文件；新地址需连续两次观察一致（≥10 分钟）才切换，过滤临时地址轮换。证书公钥保存到本地 /config/agenttrust-gateway/certs，私钥由阿里云 ESA 托管；插件卸载时会自动删除本地证书。",
-                    },
-                })
+
+            def field(model, label, placeholder="", field_type="text", hint=None):
+                props = {"model": model, "label": label, "placeholder": placeholder, "type": field_type, "show": "esa_enabled"}
+                if hint:
+                    props["hint"] = hint
+                    props["persistent-hint"] = True
+                return {"component": "VCol", "props": {"cols": 12, "md": 6, "show": "esa_enabled"}, "content": [{"component": "VTextField", "props": props}]}
+
+            def esw(model, label, hint):
+                return {"component": "VCol", "props": {"cols": 12, "md": 6, "show": "esa_enabled"}, "content": [{"component": "VSwitch", "props": {"model": model, "label": label, "hint": hint, "persistent-hint": True, "show": "esa_enabled"}}]}
+
+            content.append({
+                "component": "VRow",
+                "props": {"show": "esa_enabled"},
+                "content": [
+                    field("aliyun_access_key_id", "阿里云 AccessKey ID", "LTAI..."),
+                    field("aliyun_access_key_secret", "阿里云 AccessKey Secret", "填写后自动配置 ESA/DDNS", "password"),
+                    field("gateway_domain", "网关访问域名", "mp.example.com", "text", "小程序访问网关使用的域名；绑定/回源与证书统一使用这个域名（只需填一个）"),
+                    field("origin_port", "回源端口", "3000", "text", "MoviePilot 对外端口，默认 3000"),
+                    field("ipv6_file", "线路二 IPv6 文件", "/config/relay-allinone-host-ipv6.txt", "text", "线路一（容器内测速站）失败时才读取此文件作为回退；默认路径一般不用改"),
+                    field("ssl_renew_days", "证书提前续签天数", "30", "number", "证书到期前多少天自动申请续签（1-90，建议 30）"),
+                    esw("ssl_auto_enabled", "自动申请 / 自动续签免费 SSL 证书", "使用上方「网关访问域名」自动创建 ESA 解析/回源并申请免费证书"),
+                ],
+            })
+            content.append({
+                "component": "VAlert",
+                "props": {
+                    "type": "info",
+                    "variant": "tonal",
+                    "show": "esa_enabled",
+                    "text": "ESA 自动配置：只需填写阿里云 AccessKey ID/Secret 和「网关访问域名」。插件会自动派生隐藏回源子域名并维护 AAAA/CNAME 解析与回源规则，同时为该访问域名申请免费 SSL 证书。IPv6 采用双线路：线路一优先容器内每 10 分钟从测速站获取当前出口 IPv6，失败时回退线路二（IPv6 文件）；当前地址与实际使用的线路会显示在插件页 IPv6 卡片中。新地址需连续两次观察一致（≥10 分钟）才切换，过滤临时地址轮换。证书公钥保存到本地 /config/agenttrust-gateway/certs，私钥由阿里云 ESA 托管；插件卸载时会自动删除本地证书。",
+                },
+            })
         return form, defaults
 
     def get_page(self) -> Optional[List[dict]]:
         """返回插件详情页；开启 ESA 时追加免费证书状态卡片。"""
         comps = list(self._get_page_base() or [])
         if self._enabled and self._esa_enabled:
+            comps.append(self._ipv6_page_component())
             comps.append(self._cert_page_component())
         return comps
 

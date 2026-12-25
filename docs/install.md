@@ -29,10 +29,9 @@
 | 字段 | 示例 | 说明 |
 | --- | --- | --- |
 | 阿里云 AccessKey ID / Secret | — | 最小权限 RAM 用户即可（ESA + 云解析） |
-| DDNS 域名 | `nas.example.com` | 指向 NAS IPv6 的域名 |
-| 回源/小程序访问域名 | `mp.example.com` | 直连小程序访问的公共域名 |
+| 网关访问域名 | `mp.example.com` | 直连小程序访问的公共域名（只需填一个，回源子域名自动派生） |
 | 回源端口 | `3000` | MoviePilot 对外端口 |
-| 宿主 IPv6 文件（回退） | `/config/relay-allinone-host-ipv6.txt` | 测速站失败时读取；主通道为每 10 分钟测速站 |
+| 线路二 IPv6 文件 | `/config/relay-allinone-host-ipv6.txt` | 线路一（每 10 分钟测速站）失败时读取 |
 | 证书提前续签天数 | `30` | 1–90 |
 | 自动申请/自动续签免费 SSL 证书 | 开 | 关闭则只同步 DNS/回源，不申请证书 |
 
@@ -77,5 +76,5 @@ networks:
           gateway: fd00:6d70:7669::1
 ```
 
-修改后执行 `docker compose up -d` 会重建 `moviepilot` 容器（PostgreSQL/Redis 不受影响），启动后容器内应能访问 `http://test6.ustc.edu.cn/results/result.php`。插件最多每 10 分钟请求一次该地址，并对新地址做 ≥10 分钟稳定确认；未配置该网络时自动回退宿主 IPv6 文件。
+修改后执行 `docker compose up -d` 会重建 `moviepilot` 容器（PostgreSQL/Redis 不受影响），启动后容器内应能访问 `http://test6.ustc.edu.cn/results/result.php`。插件最多每 10 分钟请求一次该地址，并对新地址做 ≥10 分钟稳定确认；未配置该网络时自动回退线路二 IPv6 文件。
 

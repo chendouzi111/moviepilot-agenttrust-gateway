@@ -16,8 +16,8 @@
 - 与微信直连标准版完全一致的接口服务：授信名单/校验、通知聚合、微信订阅消息推送（openid 绑定、额度、outbox 推送）、站点状态/签到/刷新/保号现场查询、插件管理、系统状态、网络检测、定时自动站点签到。
 - **自给自足站点签到**：内置独立签到核心（`deps/ptsignin_core`），不依赖 `PTSiteSignIn` 等第三方插件，自动签到所有启用站点；插件页可选择执行日期/时间（日期留空=每天），保存后自动转换为 cron 表达式；后台服务按时触发，插件页展示当前计划与最近触发结果。
 - **ESA 自动配置（可选，默认关）**：
-  - IPv6 双通道：优先容器内每 10 分钟从测速站获取当前出口 IPv6，失败回退宿主 IPv6 文件；新地址需 ≥10 分钟稳定确认；
-  - 自动维护 DDNS 域名与回源域名的 AAAA 记录；
+  - IPv6 双线路：线路一优先容器内每 10 分钟从测速站获取当前出口 IPv6，失败回退线路二（IPv6 文件）；插件页显示当前地址与实际线路；新地址需 ≥10 分钟稳定确认；
+  - 只用填一个「网关访问域名」，自动派生回源子域名并维护 AAAA 记录；
   - 若 ESA 站点为 CNAME 接入（`AccessType=CNAME`），自动在阿里云 DNS 创建/更新 CNAME；
   - 自动创建/更新回源规则到 `DDNS域名:端口`；
   - 自动申请/续签 Let's Encrypt 免费证书，保存证书公钥 `cert.pem` 与 `meta.json` 到 `/config/agenttrust-gateway/certs`；
@@ -49,8 +49,8 @@
 | `auto_signin_time` | 08:00 | 自动签到时间 `HH:MM`，保存后转换为 cron |
 | `esa_enabled` | **关** | ESA 自动配置总开关 |
 | `aliyun_access_key_id` / `aliyun_access_key_secret` | 空 | 阿里云 AccessKey（开启 ESA 后显示） |
-| `ddns_domain` / `origin_domain` / `origin_port` | 空/空/3000 | DDNS 域名、回源/小程序访问域名、MoviePilot 端口 |
-| `ipv6_file` | `/config/relay-allinone-host-ipv6.txt` | 回退通道：测速站失败时读取的宿主 IPv6 文件（主通道为容器内每 10 分钟测速站） |
+| `gateway_domain` / `origin_port` | 空/3000 | 网关访问域名（只需填一个；绑定/回源/证书统一使用，回源子域名自动派生）、MoviePilot 端口 |
+| `ipv6_file` | `/config/relay-allinone-host-ipv6.txt` | 线路二 IPv6 文件：线路一（容器内测速站）失败时读取 |
 | `ssl_auto_enabled` / `ssl_renew_days` | 开 / 30 | 自动申请/续签证书与提前天数 |
 
 ## 使用教程
@@ -58,7 +58,7 @@
 1. 安装并启用插件，填写授信用户、微信小程序配置（如使用微信推送）。
 2. 在插件页按需开启「定时自动站点签到」并选择日期/时间（日期留空=每天），保存后自动转换为 cron 表达式。
 3. 准备「MP小程序直连版」，`utils/config.js` 的 `baseUrl` 指向你的直连域名（例如 `https://mp.example.com`）；`pluginId` 可填 `AgentTrustGateway`（默认 `AgentTrust` 时会自动回退探测本插件）。
-3. 如需自动配置 ESA：打开「启用 ESA 自动配置」保存后，填写阿里云 AccessKey、DDNS/回源域名、回源端口、宿主 IPv6 文件与证书续签天数。
+3. 如需自动配置 ESA：打开「启用 ESA 自动配置」后 ESA 配置会立即显示，填写阿里云 AccessKey、网关访问域名、回源端口、线路二 IPv6 文件与证书续签天数后保存即可（无需保存后重开）。
 4. 保存后插件每 60 秒同步：AAAA 记录 → 阿里云 DNS CNAME（CNAME 接入站点）→ 回源规则 → 免费证书；插件页显示证书卡片。
 5. 小程序直接登录 MoviePilot 使用全部功能；证书到期前按天数自动续签，也可在插件页手动续签。
 6. IPv6 获取：主通道为容器内每 10 分钟查询测速站（需给 MoviePilot 容器接入 `enable_ipv6: true` 的 Docker 网络，默认 IPv6 NAT）；回退通道为宿主机脚本写入 `/docker/moviepilot-v2/config/relay-allinone-host-ipv6.txt`。
@@ -85,14 +85,15 @@ plugins.v3/agenttrustgateway/
 ```text
 MP小程序直连版 ──HTTPS──▶ ESA 边缘（可选自动证书）──HTTP 回源──▶ nas.example.com:3000 ──▶ MoviePilot / 本插件
                                    ▲
-                          Linux 宿主 IPv6 文件 → 本插件 EsaSync 同步 AAAA/CNAME/回源/证书
+                          线路二 IPv6 文件 → 本插件 EsaSync 同步 AAAA/CNAME/回源/证书
 ```
 
 详细架构：[docs/architecture.md](docs/architecture.md)。
 
 ## 版本历史
 
-- **v1.4.0（当前）**：智能助手权限统一读取 MoviePilot 用户管理 permissions.agent；移除插件内授信用户名单的权限判断，/check 返回官方权限状态
+- **v1.5.0（当前）**：ESA 开关即时联动无需保存重开；只填「网关访问域名」自动派生回源子域名；插件页显示当前 IPv6 地址与线路一/线路二来源。
+- **v1.4.0**：智能助手权限统一读取 MoviePilot 用户管理 permissions.agent；移除插件内授信用户名单的权限判断，/check 返回官方权限状态
 - **v1.3.0**：ESA IPv6 双通道获取（容器内每 10 分钟测速站优先、宿主文件回退）与 ≥10 分钟稳定性确认；只接受公网 IPv6，过滤临时地址轮换
 
 - **v1.2.0**：站点签到改为内置独立签到核心，无需安装/配置第三方签到插件，自动签到所有启用站点；结果持久化到本地 JSON。
