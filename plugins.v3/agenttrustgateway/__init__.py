@@ -79,7 +79,7 @@ class AgentTrustGateway(_PluginBase):
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.5.0"
+    plugin_version = "1.5.1"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -1671,7 +1671,7 @@ class AgentTrustGateway(_PluginBase):
                     "func": self.auto_signin_tick,
                     "kwargs": {},
                 })
-            if self.get_state() and self._esa_enabled and self._aliyun_ak and self._aliyun_sk and (self._ddns_domain or self._origin_domain):
+            if self.get_state() and self._esa_enabled:
                 services.append({
                     "id": "AgentTrustGateway.EsaSync",
                     "name": "微信直连网关版 - ESA/DDNS 自动同步",
@@ -1991,8 +1991,8 @@ class AgentTrustGateway(_PluginBase):
             logger.error(f"微信直连网关版：卸载清理证书检查失败：{error}")
 
     def esa_sync_tick(self) -> None:
-        """定时双通道获取 IPv6（测速站 10 分钟一次、宿主文件回退），确认稳定后同步 ESA。"""
-        if not (self._enabled and self._esa_enabled and self._aliyun_ak and self._aliyun_sk and (self._ddns_domain or self._origin_domain)):
+        """定时双线路获取 IPv6（测速站优先、IPv6 文件回退）；启用 ESA 后即使未填阿里云密钥也先自动检测并展示地址，配置完整后再同步 ESA。"""
+        if not (self._enabled and self._esa_enabled):
             return
         state = self.get_data("esa_state") or {}
         if not isinstance(state, dict):
@@ -2003,9 +2003,21 @@ class AgentTrustGateway(_PluginBase):
         ipv6, source, note = self._detect_ipv6(state, now)
         if not ipv6:
             error_text = note or "未获取到 IPv6"
-            if state.get("error") != error_text:
+            if state.get("error") != error_text or state.get("ipv6_source") != source:
                 new_state = dict(state)
-                new_state.update({"error": error_text, "last_attempt": now})
+                new_state.update({"error": error_text, "last_attempt": now, "ipv6_source": source})
+                self.save_data("esa_state", new_state)
+            return
+        if not (self._aliyun_ak and self._aliyun_sk and (self._ddns_domain or self._origin_domain)):
+            new_state = dict(state)
+            new_state.update({
+                "ipv6": ipv6,
+                "ipv6_source": source,
+                "detect_note": note,
+                "last_attempt": now,
+                "error": "",
+            })
+            if state.get("ipv6") != ipv6 or state.get("ipv6_source") != source or state.get("last_attempt") != now:
                 self.save_data("esa_state", new_state)
             return
         try:
