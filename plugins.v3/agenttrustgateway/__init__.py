@@ -79,7 +79,7 @@ class AgentTrustGateway(_PluginBase):
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.5.2"
+    plugin_version = "1.5.3"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -218,6 +218,12 @@ class AgentTrustGateway(_PluginBase):
             f"微信直连网关版：{'已启用' if self._enabled else '未启用'}，授信用户：{self._trusted}，"
             f"微信推送：{'已配置' if (self._wx_appid and self._wx_secret and self._wx_tpl) else '未配置'}"
         )
+        if self._enabled and self._esa_enabled:
+            # 保存/启用 ESA 后立即在后台探测一次 IPv6，不用等下一个 60 秒定时周期
+            try:
+                threading.Thread(target=self.esa_sync_tick, name="agenttrustgateway-ipv6-kick", daemon=True).start()
+            except Exception:  # noqa: BLE001
+                pass
 
     def get_state(self) -> bool:
         """获取插件启用状态。"""
