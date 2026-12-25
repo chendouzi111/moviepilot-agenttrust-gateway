@@ -48,17 +48,37 @@ _KEEP_JOB_LOCK = threading.Lock()
 _KEEP_JOB: Dict[str, Any] = {"running": False, "done": False, "items": [], "started": 0.0}
 
 
+def cron_from_schedule(date_text: str, time_text: str) -> Tuple[str, str]:
+    """把用户选择的日期/时间转换为 cron 表达式。返回 (cron, 错误信息)。"""
+    time_text = str(time_text or "").strip() or "08:00"
+    m = re.match(r"^(\d{1,2}):(\d{2})$", time_text)
+    if not m:
+        return "", "执行时间格式应为 HH:MM"
+    hour = int(m.group(1))
+    minute = int(m.group(2))
+    if hour < 0 or hour > 23 or minute < 0 or minute > 59:
+        return "", "执行时间超出范围"
+    date_text = str(date_text or "").strip()
+    if date_text:
+        try:
+            dt = datetime.strptime(date_text, "%Y-%m-%d")
+        except ValueError:
+            return "", "执行日期格式应为 YYYY-MM-DD"
+        return f"{minute} {hour} {dt.day} {dt.month} *", ""
+    return f"{minute} {hour} * * *", ""
+
+
 class AgentTrustGateway(_PluginBase):
     """微信直连网关版：在微信直连标准版基础上增加阿里云 ESA 自动配置与免费 SSL 证书。"""
 
     # 插件名称
     plugin_name = "微信直连网关版"
     # 插件描述
-    plugin_desc = "直连网关版：在微信直连标准版（授信/通知/微信推送/站点/插件/系统管理）基础上，增加阿里云 ESA 自动配置、CNAME/回源维护与免费 SSL 证书自动申请/续签。"
+    plugin_desc = "直连网关版：在微信直连标准版（授信/通知/微信推送/站点/插件/系统管理）基础上，增加阿里云 ESA 自动配置、CNAME/回源维护与免费 SSL 证书自动申请/续签，并支持定时自动站点签到与时间设置。"
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.0.0"
+    plugin_version = "1.1.0"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -76,6 +96,11 @@ class AgentTrustGateway(_PluginBase):
     _enabled = False
     # 授信用户名列表
     _trusted: List[str] = []
+    # 定时自动站点签到
+    _auto_signin_enabled = False
+    _auto_signin_date = ""
+    _auto_signin_time = "08:00"
+    _auto_signin_cron = ""
     # 小程序推送配置
     _wx_appid: str = ""
     _wx_secret: str = ""
@@ -123,6 +148,10 @@ class AgentTrustGateway(_PluginBase):
         self.stop_service()
         self._enabled = False
         self._trusted = []
+        self._auto_signin_enabled = False
+        self._auto_signin_date = ""
+        self._auto_signin_time = "08:00"
+        self._auto_signin_cron = ""
         self._wx_appid = ""
         self._wx_secret = ""
         self._wx_tpl = ""
@@ -150,6 +179,16 @@ class AgentTrustGateway(_PluginBase):
         self._wx_tpl = str(config.get("wechat_template_id") or "").strip()
         state = str(config.get("wechat_state") or "trial").strip()
         self._wx_state = state if state in ("developer", "trial", "formal") else "trial"
+        self._auto_signin_enabled = bool(config.get("auto_signin_enabled"))
+        self._auto_signin_date = str(config.get("auto_signin_date") or "").strip()
+        self._auto_signin_time = str(config.get("auto_signin_time") or "08:00").strip() or "08:00"
+        self._auto_signin_cron = ""
+        if self._auto_signin_enabled:
+            cron, err = cron_from_schedule(self._auto_signin_date, self._auto_signin_time)
+            if err:
+                logger.warning(f"微信直连网关版：自动签到时间配置无效：{err}")
+            else:
+                self._auto_signin_cron = cron
         esa_enabled = config.get("esa_enabled", False)
         if isinstance(esa_enabled, str):
             esa_enabled = esa_enabled.strip().lower() not in ("0", "false", "off", "no", "")
@@ -1582,6 +1621,39 @@ class AgentTrustGateway(_PluginBase):
         except Exception as error:  # noqa: BLE001
             logger.error(f"微信直连网关版：微信推送服务异常：{error}")
 
+    def auto_signin_tick(self) -> None:
+        """定时自动站点签到：命中配置的日期/时间时触发一次本地签到。"""
+        if not (self._enabled and self._auto_signin_enabled and self._auto_signin_cron):
+            return
+        parts = self._auto_signin_cron.split()
+        if len(parts) != 5:
+            return
+        try:
+            minute, hour = int(parts[0]), int(parts[1])
+        except ValueError:
+            return
+        dom, month = parts[2], parts[3]
+        now = datetime.now()
+        today = now.strftime("%Y-%m-%d")
+        if self._auto_signin_date and today != self._auto_signin_date:
+            return
+        if now.minute != minute or now.hour != hour:
+            return
+        if dom != "*" and dom != str(now.day):
+            return
+        if month != "*" and month != str(now.month):
+            return
+        key = today + " " + now.strftime("%H:%M")
+        if self.get_data("auto_signin_last") == key:
+            return
+        try:
+            started, message = _selfservice.signin_start(False)
+            self.save_data("auto_signin_last", key)
+            self.save_data("auto_signin_result", {"time": key, "started": bool(started), "message": str(message)})
+            logger.info(f"微信直连网关版：定时自动签到已触发 {key} ({message})")
+        except Exception as error:  # noqa: BLE001
+            logger.error(f"微信直连网关版：定时自动签到失败：{error}")
+
     def get_service(self) -> Optional[List[Dict[str, Any]]]:
         """注册后台服务：微信订阅推送与 ESA/DDNS 自动同步。"""
         services: List[Dict[str, Any]] = []
@@ -1594,6 +1666,14 @@ class AgentTrustGateway(_PluginBase):
                     "name": "微信直连网关版 - 微信订阅消息推送",
                     "trigger": IntervalTrigger(seconds=15),
                     "func": self.wx_push_pending,
+                    "kwargs": {},
+                })
+            if self.get_state() and self._auto_signin_enabled and self._auto_signin_cron:
+                services.append({
+                    "id": "AgentTrustGateway.AutoSignIn",
+                    "name": "微信直连网关版 - 定时自动站点签到",
+                    "trigger": IntervalTrigger(seconds=30),
+                    "func": self.auto_signin_tick,
                     "kwargs": {},
                 })
             if self.get_state() and self._esa_enabled and self._aliyun_ak and self._aliyun_sk and (self._ddns_domain or self._origin_domain):
@@ -1973,9 +2053,58 @@ class AgentTrustGateway(_PluginBase):
             "ipv6_file": "/config/relay-allinone-host-ipv6.txt",
             "ssl_auto_enabled": True,
             "ssl_renew_days": 30,
+            "auto_signin_enabled": False,
+            "auto_signin_date": "",
+            "auto_signin_time": "08:00",
         })
         if form and isinstance(form[0], dict) and form[0].get("component") == "VForm":
             content = form[0].setdefault("content", [])
+            content.append({
+                "component": "VRow",
+                "content": [
+                    {
+                        "component": "VCol",
+                        "props": {"cols": 12, "md": 4},
+                        "content": [{
+                            "component": "VSwitch",
+                            "props": {
+                                "model": "auto_signin_enabled",
+                                "label": "定时自动站点签到",
+                                "hint": "开启后按下面日期时间自动执行站点签到",
+                                "persistent-hint": True,
+                            },
+                        }],
+                    },
+                    {
+                        "component": "VCol",
+                        "props": {"cols": 12, "md": 4},
+                        "content": [{
+                            "component": "VTextField",
+                            "props": {
+                                "model": "auto_signin_date",
+                                "label": "自动签到日期（留空=每天）",
+                                "type": "date",
+                                "hint": "留空表示每天执行；选择日期后仅在当天执行一次",
+                                "persistent-hint": True,
+                            },
+                        }],
+                    },
+                    {
+                        "component": "VCol",
+                        "props": {"cols": 12, "md": 4},
+                        "content": [{
+                            "component": "VTextField",
+                            "props": {
+                                "model": "auto_signin_time",
+                                "label": "自动签到时间",
+                                "type": "time",
+                                "hint": "保存后自动转换为 cron 表达式执行",
+                                "persistent-hint": True,
+                            },
+                        }],
+                    },
+                ],
+            })
             content.append({
                 "component": "VRow",
                 "content": [{
@@ -2247,7 +2376,28 @@ class AgentTrustGateway(_PluginBase):
                     "text": push_text,
                 },
             },
+            {
+                "component": "VAlert",
+                "props": {
+                    "type": "info",
+                    "variant": "tonal",
+                    "text": self._auto_signin_page_text(),
+                },
+            },
         ]
+
+    def _auto_signin_page_text(self) -> str:
+        """生成详情页定时签到状态文字。"""
+        if self._auto_signin_enabled and self._auto_signin_cron:
+            date_text = self._auto_signin_date or "每天"
+            text = f"定时自动签到：{date_text} {self._auto_signin_time} 执行（cron: {self._auto_signin_cron}）"
+            last = self.get_data("auto_signin_result")
+            if isinstance(last, dict) and last.get("time"):
+                text += f"；最近触发：{last.get('time')}（{last.get('message')}）"
+            return text
+        if self._auto_signin_enabled:
+            return "定时自动签到配置无效：请检查执行日期与时间格式。"
+        return "定时自动签到：未开启"
 
     def stop_service(self) -> None:
         """停止插件后台服务；卸载后延迟清理本地证书。"""

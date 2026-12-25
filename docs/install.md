@@ -8,7 +8,7 @@
 
 ## 2. 安装插件
 
-1. 插件市场索引 `https://github.com/chendouzi111/MoviePilot-Plugins` → 搜索「微信直连网关版」→ 安装 `AgentTrustGateway` 1.0.0。
+1. 插件市场索引 `https://github.com/chendouzi111/MoviePilot-Plugins` → 搜索「微信直连网关版」→ 安装 `AgentTrustGateway` 1.1.0。
 2. 或把本仓库 `https://github.com/chendouzi111/moviepilot-agenttrust-gateway` 加为市场源安装。
 3. 或本地安装：复制 `plugins.v3/agenttrustgateway/` 到 `/config/local-plugins/plugins.v3/`，合并 `package.v3.json` 后重载。
 
@@ -22,6 +22,7 @@
 | 授信用户 | 可使用智能体的普通用户（管理员默认可用） |
 | 微信小程序 AppID / AppSecret / 模板 ID / 跳转版本 | 用于订阅消息与 openid 绑定；不需要推送可留空 |
 | 启用 ESA 自动配置 | 默认关闭；需要自动维护 ESA/证书时再打开 |
+| 定时自动站点签到 | 按需开启；选择日期（留空=每天）和时间，保存自动转换为 cron |
 
 ## 4. ESA 配置（开启开关后填写）
 

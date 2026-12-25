@@ -1,14 +1,15 @@
 {
   "AgentTrustGateway": {
     "name": "微信直连网关版",
-    "description": "直连网关版：在微信直连标准版基础上增加阿里云 ESA 自动配置、回源/CNAME 维护与免费 SSL 证书自动申请/续签；为 MP小程序直连版提供全部接口服务。",
+    "description": "直连网关版：在微信直连标准版基础上增加阿里云 ESA 自动配置、回源/CNAME 维护与免费 SSL 证书自动申请/续签；支持定时自动站点签到与时间设置。",
     "labels": "工具,微信,网关",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "icon": "agenttrust.png",
     "author": "chendouzi",
     "level": 1,
     "system_version": ">=3.0.0",
     "history": {
+      "v1.1.0": "新增定时自动站点签到：插件页选择执行日期与时间，自动转换为 cron 表达式，后台服务按时执行并展示最近触发结果",
       "v1.0.0": "初始版本：微信直连网关版，在微信直连标准版基础上增加阿里云 ESA 自动配置、回源/CNAME 维护与免费 SSL 证书"
     },
     "plugin_readme": "https://raw.githubusercontent.com/chendouzi111/moviepilot-agenttrust-gateway/main/plugins.v3/agenttrustgateway/README.md",
