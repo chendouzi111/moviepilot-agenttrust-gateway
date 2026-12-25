@@ -212,15 +212,18 @@ class AliyunESA:
 
     def ensure_origin(self, site_id: str, origin_domain: str, ddns_domain: str, port: int) -> str:
         rules = self.rpc("ListOriginRules", {"SiteId": site_id}, method="GET").get("Configs", [])
+        rule_expr = f'http.host eq "{origin_domain}"'
         target = None
         for r in rules:
-            if origin_domain in str(r.get("Rule", "")):
+            if rule_expr.lower() in str(r.get("Rule", "")).lower():
                 target = r
                 break
+        # 规则名必须站点内唯一；不同域名各用各的名字，避免 ConfigConflicts
+        rule_name = "allinone-origin-" + hashlib.sha1(origin_domain.encode("utf-8")).hexdigest()[:10]
         params = {
             "SiteId": site_id,
-            "RuleName": "allinone-origin",
-            "Rule": f'http.host eq "{origin_domain}"',
+            "RuleName": rule_name,
+            "Rule": rule_expr,
             "OriginScheme": "http",
             "OriginHost": ddns_domain,
             "OriginHttpPort": str(port),

@@ -79,7 +79,7 @@ class AgentTrustGateway(_PluginBase):
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.5.3"
+    plugin_version = "1.5.4"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -1808,13 +1808,9 @@ class AgentTrustGateway(_PluginBase):
         return confirmed, source, ((note + "；") if note else "") + f"发现新 IPv6 {candidate}，等待下一次低频确认"
 
     def _cert_domains(self) -> List[str]:
-        """返回需要申请免费证书的域名（回源访问域名 + DDNS 域名，去重）。"""
-        domains: List[str] = []
-        for value in (self._origin_domain or self._ddns_domain, self._ddns_domain):
-            domain = str(value or "").strip().lower().rstrip(".")
-            if domain and domain not in domains:
-                domains.append(domain)
-        return domains
+        """返回需要申请免费证书的域名：只申请对外访问的网关访问域名；隐藏回源子域名仅供 ESA 边缘 HTTP 回源。"""
+        domain = str(self._origin_domain or self._ddns_domain or "").strip().lower().rstrip(".")
+        return [domain] if domain else []
 
     def _save_certificate(self, result: Dict[str, Any], domains: List[str]) -> Dict[str, Any]:
         """把证书 PEM 和元数据保存到本地磁盘与插件数据中；不保存私钥（ESA 不导出）。"""
