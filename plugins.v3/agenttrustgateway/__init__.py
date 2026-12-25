@@ -79,7 +79,7 @@ class AgentTrustGateway(_PluginBase):
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.5.1"
+    plugin_version = "1.5.2"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -1762,6 +1762,10 @@ class AgentTrustGateway(_PluginBase):
             probe = {}
         confirmed = self._valid_global_ipv6(probe.get("confirmed") or state.get("ipv6") or "")
         ip, err = self._probe_public_ipv6()
+        # _probe_public_ipv6 会单独保存 last_ip/last_error；重新读取避免旧字典覆盖线路一探测结果
+        probe = self.get_data("ipv6_probe_state") or {}
+        if not isinstance(probe, dict):
+            probe = {}
         candidate, source, note = "", "", ""
         if ip:
             candidate, source = ip, "speedtest"
