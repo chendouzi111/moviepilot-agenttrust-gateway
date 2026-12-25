@@ -14,7 +14,7 @@
 | --- | --- | --- | --- | --- | --- |
 | 微信直连标准版 | `AgentTrust` | MP小程序直连版 | 直连 MoviePilot | 无 | 无 |
 | **微信直连网关版（本仓库）** | `AgentTrustGateway` | MP小程序直连版 | 直连 MoviePilot（可经 ESA 边缘） | 可开关，默认关 | 无 |
-| 微信互联基础版 | `AgentTrustRelayStd` | MP小程序公共版 | 出站 WSS → 外部 Relay Gateway | 无 | 外部网关 |
+| 微信互联标准版 | `AgentTrustRelayStd` | MP小程序公共版 | 出站 WSS → 外部 Relay Gateway | 无 | 外部网关 |
 | 微信互联网关版 | `AgentTrustRelay` | MP小程序公共版 | 内嵌/外部 Relay Gateway | 可开关，默认关 | 内置可开关 |
 
 ## 配置兼容
