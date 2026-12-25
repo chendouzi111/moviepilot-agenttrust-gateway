@@ -1,6 +1,6 @@
 # 微信直连网关版（AgentTrustGateway）
 
-<p align="center">MoviePilot v3 插件（ID：<code>AgentTrustGateway</code>）：在「微信直连标准版」的全部能力上，增加阿里云 ESA 自动配置、回源/CNAME 维护与免费 SSL 证书自动申请/续签，为「MP小程序直连版」提供直接访问 MoviePilot 的边缘网关能力。</p>
+<p align="center">MoviePilot v3 插件（ID：<code>AgentTrustGateway</code>）：在「微信直连标准版」的全部能力上，增加阿里云 ESA 自动配置、回源/CNAME 维护与免费 SSL 证书自动申请/续签；内置独立站点签到核心与定时签到，为「MP小程序直连版」提供直接访问 MoviePilot 的边缘网关能力。</p>
 
 ## 定位
 
@@ -14,7 +14,7 @@
 ## 功能特性
 
 - 与微信直连标准版完全一致的接口服务：授信名单/校验、通知聚合、微信订阅消息推送（openid 绑定、额度、outbox 推送）、站点状态/签到/刷新/保号现场查询、插件管理、系统状态、网络检测、定时自动站点签到。
-- **自给自足站点签到**：内置独立签到核心（`deps/ptsignin_core`），不依赖 PTSiteSignIn 等第三方插件，自动签到所有启用站点；插件页可选择执行日期/时间（日期留空=每天），保存后自动转换为 cron 表达式；后台服务按时触发，插件页展示当前计划与最近触发结果。
+- **自给自足站点签到**：内置独立签到核心（`deps/ptsignin_core`），不依赖 `PTSiteSignIn` 等第三方插件，自动签到所有启用站点；插件页可选择执行日期/时间（日期留空=每天），保存后自动转换为 cron 表达式；后台服务按时触发，插件页展示当前计划与最近触发结果。
 - **ESA 自动配置（可选，默认关）**：
   - 定期读取宿主 IPv6 文件，自动维护 DDNS 域名与回源域名的 AAAA 记录；
   - 若 ESA 站点为 CNAME 接入（`AccessType=CNAME`），自动在阿里云 DNS 创建/更新 CNAME；
@@ -22,7 +22,7 @@
   - 自动申请/续签 Let's Encrypt 免费证书，保存证书公钥 `cert.pem` 与 `meta.json` 到 `/config/agenttrust-gateway/certs`；
   - 插件页证书卡片 + 「🔄 立即续签证书」按钮 + 自动续签（默认提前 30 天）。
 - 卸载插件时自动删除本地证书文件与 `ssl_cert` 数据，不保留证书。
-- 自给自足：内置 PT 保号规则，签到优先复用已加载的 PTSiteSignIn，否则本地实例执行。
+- **内置保号规则与签到核心**：`deps/ptdepiler_rules/` 与 `deps/ptsignin_core/` 随插件打包，自动签到所有启用站点，无需安装或配置 `PTSiteSignIn` / `PTDepilerMp` 等第三方插件。
 
 ## 安装教程
 
