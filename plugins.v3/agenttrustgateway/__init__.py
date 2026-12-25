@@ -79,7 +79,7 @@ class AgentTrustGateway(_PluginBase):
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.3.0"
+    plugin_version = "1.4.0"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -358,33 +358,56 @@ class AgentTrustGateway(_PluginBase):
         ]
 
     def api_trusted(self) -> Dict[str, Any]:
-        """返回当前授信用户名单与插件启用状态。"""
+        """返回智能助手权限来源（已统一到 MoviePilot 用户管理的 permissions.agent）。"""
         return {
             "success": True,
             "data": {
                 "enabled": self._enabled,
-                "trusted": list(self._trusted),
+                "trusted": [],
+                "permission_source": "moviepilot",
             },
         }
 
+    def _official_agent_permission(self, username: str, is_admin: bool) -> bool:
+        """读取 MoviePilot 用户管理中的官方 permissions.agent 权限。"""
+        if is_admin:
+            return True
+        username = str(username or "").strip()
+        if not username:
+            return False
+        try:
+            data = self._mp_api("GET", f"/api/v1/user/{urllib.parse.quote(username, safe='')}", timeout=8).get("data") or {}
+        except Exception as error:  # noqa: BLE001
+            logger.warning(f"智能助手权限查询失败：{error}")
+            return False
+        if not isinstance(data, dict) or not data.get("is_active", True):
+            return False
+        if data.get("is_superuser"):
+            return True
+        permissions = data.get("permissions") or {}
+        return bool(isinstance(permissions, dict) and permissions.get("agent") is True)
+
     def api_check(self, payload: TokenPayload = Depends(verify_token)) -> Dict[str, Any]:
         """
-        按当前登录用户返回是否具备智能体使用权限。
+        按当前登录用户返回是否具备智能体使用权限（统一读取 MoviePilot 用户管理的 permissions.agent）。
 
         :param payload: 当前登录用户令牌载荷
-        :return: 包含用户名、是否管理员、是否授信、是否可用等字段的结果
+        :return: 包含用户名、是否管理员、官方智能助手权限、是否可用等字段的结果
         """
         username = str(payload.username or "")
         is_admin = bool(payload.super_user)
-        trusted = bool(self._enabled and username in self._trusted)
+        agent_permission = self._official_agent_permission(username, is_admin)
+        trusted = bool(self._enabled and agent_permission)
         return {
             "success": True,
             "data": {
                 "username": username,
                 "super_user": is_admin,
+                "agent_permission": agent_permission,
                 "trusted": trusted,
                 "allowed": is_admin or trusted,
                 "enabled": self._enabled,
+                "permission_source": "moviepilot",
             },
         }
 
@@ -2275,7 +2298,7 @@ class AgentTrustGateway(_PluginBase):
                                         "props": {
                                             "model": "enabled",
                                             "label": "启用插件",
-                                            "hint": "启用后授信名单生效，小程序按此名单判断智能体使用权限",
+                                            "hint": "启用后插件生效；智能助手权限由 MoviePilot 用户管理统一控制",
                                             "persistent-hint": True,
                                         },
                                     }
@@ -2291,18 +2314,13 @@ class AgentTrustGateway(_PluginBase):
                                 "props": {"cols": 12},
                                 "content": [
                                     {
-                                        "component": "VSelect",
-                                        "props": {
-                                            "multiple": True,
-                                            "chips": True,
-                                            "clearable": True,
-                                            "model": "trusted_users",
-                                            "label": "授信用户",
-                                            "hint": "勾选的普通用户可使用智能体；管理员始终可以使用",
-                                            "persistent-hint": True,
-                                            "items": self._user_items(),
-                                        },
-                                    }
+                                            "component": "VAlert",
+                                            "props": {
+                                                "type": "info",
+                                                "variant": "tonal",
+                                                "text": "智能助手权限统一在 MoviePilot 用户管理 → 用户权限 → 智能助手 中设置；超级管理员始终可用。",
+                                            },
+                                        }
                                 ],
                             }
                         ],
@@ -2403,7 +2421,7 @@ class AgentTrustGateway(_PluginBase):
                     "props": {
                         "type": "warning",
                         "variant": "tonal",
-                        "text": "插件未启用，授信名单暂不生效。",
+                        "text": "插件未启用。",
                     },
                 }
             ]
@@ -2422,7 +2440,7 @@ class AgentTrustGateway(_PluginBase):
                 "props": {
                     "type": "info",
                     "variant": "tonal",
-                    "text": f"当前授信用户：{names}",
+                    "text": "智能助手权限统一由 MoviePilot 用户管理 → 用户权限 → 智能助手 控制。",
                 },
             },
             {
@@ -2430,7 +2448,7 @@ class AgentTrustGateway(_PluginBase):
                 "props": {
                     "type": "success",
                     "variant": "tonal",
-                    "text": "管理员账号默认具备智能体权限，无需加入授信名单。",
+                    "text": "插件 /check 会实时读取官方 permissions.agent；超级管理员始终可用。",
                 },
             },
             {
