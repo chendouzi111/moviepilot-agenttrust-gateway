@@ -1,10 +1,10 @@
 """自给自足站点功能：不依赖 PTDepilerMp / PTSiteSignIn / PT 站点签到等其它 MP 插件。
 
 - 保号查询：内置 PT 站点保号状态（PTDepilerMp）的等级规则与计算逻辑（deps/ptdepiler_rules）。
-- 站点签到：优先复用本机已安装的 PTSiteSignIn 插件实例；实例不可用时，
-  通过其 core 模块直接做一次 HTTP 签到（不依赖浏览器引擎）。
+- 站点签到：内置完整的签到核心（deps/ptsignin_core，随本插件打包），直接读取 MoviePilot
+  站点管理中的所有启用站点并执行签到（HTTP 优先，遇到验证码/盾时尝试本机 Playwright）。
 
-所有实现仅使用 MoviePilot 自身 API（127.0.0.1:3000）与站点凭据（SiteOper），
+所有实现仅使用 MoviePilot 自身 API（127.0.0.1:3000）与内置依赖，
 不要求任何外部插件处于安装/启用状态。
 """
 
@@ -390,171 +390,170 @@ def snapshot_keep_query() -> List[Dict[str, Any]]:
 
 
 # ---------------------------------------------------------------- 站点签到（自给自足）
+# 不依赖 PT站点签到 / PTSiteSignIn 等任何第三方插件：内置签到核心随插件打包，
+# 直接读取 MoviePilot 站点管理里的活动站点并完成签到（HTTP 优先，必要时用本机 Playwright）。
 
-def _signin_plugin_instance() -> Optional[Any]:
-    """获取本机已加载的 PTSiteSignIn 插件实例（若可用）。"""
-    try:
-        from app.application.plugin.runtime import get_plugin_manager
+_PLUGIN_KEY = "agenttrustgateway"
+_RESULT_FILE = Path("/config/agenttrustgateway-signin-result.json")
+_SIGNIN_LOCK = threading.Lock()
+_SIGNIN_LATEST: Optional[List[Dict[str, Any]]] = None
+_SIGNIN_CORE = None
 
-        manager = get_plugin_manager()
-    except Exception:  # noqa: BLE001
-        return None
-    # 插件运行时可能有多种容器形态，逐一尝试
-    for attr in ("running_plugins", "plugins", "_plugins", "instances"):
-        try:
-            container = getattr(manager, attr, None)
-            if isinstance(container, dict):
-                inst = container.get("PTSiteSignIn") or container.get("ptsignin")
-                if inst is not None and not isinstance(inst, type):
-                    return inst
-        except Exception:  # noqa: BLE001
-            continue
+
+def _load_signin_core():
+    """加载内置签到核心（独立模块名，避免与其它插件冲突）。"""
+    global _SIGNIN_CORE
+    if _SIGNIN_CORE is not None:
+        return _SIGNIN_CORE
+    core_dir = Path(__file__).resolve().parent / "deps" / "ptsignin_core"
+    mod_name = f"_{_PLUGIN_KEY}_ptsignin_core"
+    spec = importlib.util.spec_from_file_location(
+        mod_name, str(core_dir / "__init__.py"), submodule_search_locations=[str(core_dir)]
+    )
+    if spec is None or spec.loader is None:
+        raise RuntimeError("无法加载内置站点签到核心")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[mod_name] = module
+    spec.loader.exec_module(module)  # type: ignore[union-attr]
+    _SIGNIN_CORE = module.core
+    return _SIGNIN_CORE
+
+
+def _save_signin_latest(items: List[Dict[str, Any]]) -> None:
+    global _SIGNIN_LATEST
+    _SIGNIN_LATEST = items
     try:
-        getter = getattr(manager, "get_plugin", None)
-        if callable(getter):
-            inst = getter("PTSiteSignIn")
-            if inst is not None and not isinstance(inst, type):
-                return inst
+        _RESULT_FILE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = _RESULT_FILE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(items, ensure_ascii=False), encoding="utf-8")
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, _RESULT_FILE)
     except Exception:  # noqa: BLE001
         pass
-    return None
 
 
-def _signin_read_result(inst: Any) -> Tuple[bool, List[Dict[str, Any]]]:
-    """读取 PTSiteSignIn 最近一次结果（latest 字段）。"""
-    running = False
-    lock = getattr(inst.__class__, "_run_lock", None)
+def _load_signin_latest() -> List[Dict[str, Any]]:
+    global _SIGNIN_LATEST
+    if _SIGNIN_LATEST is not None:
+        return _SIGNIN_LATEST
     try:
-        running = bool(lock is not None and lock.locked())
+        raw = json.loads(_RESULT_FILE.read_text(encoding="utf-8"))
+        _SIGNIN_LATEST = [x for x in raw if isinstance(x, dict)] if isinstance(raw, list) else []
     except Exception:  # noqa: BLE001
-        running = False
-    raw = None
-    try:
-        raw = inst.get_data("latest")
-    except Exception:  # noqa: BLE001
+        _SIGNIN_LATEST = []
+    return _SIGNIN_LATEST
+
+
+def _run_signin_all_sites() -> List[Dict[str, Any]]:
+    """对所有启用的 MoviePilot 站点执行一轮签到。"""
+    core = _load_signin_core()
+    from concurrent.futures import ThreadPoolExecutor
+
+    sites = list_sites()
+    if not sites:
+        return [{
+            "site": "配置",
+            "status": "failed",
+            "message": "没有可用的 PT 站点（请先在站点管理中添加并启用站点）",
+            "ran_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        }]
+
+    def run_one(site: dict) -> Dict[str, Any]:
+        name = str(site.get("name") or site.get("domain") or site.get("url") or "未知站点")
+        info = dict(site)
+        started_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        engine = "http"
         try:
-            raw = inst.get_data("signin_results")
-        except Exception:  # noqa: BLE001
-            raw = None
-    items: List[Dict[str, Any]] = []
-    if isinstance(raw, list):
-        for row in raw:
-            if not isinstance(row, dict):
-                continue
-            items.append({
-                "site": str(row.get("site") or ""),
-                "status": str(row.get("status") or ""),
-                "message": str(row.get("message") or row.get("login") or ""),
-                "ran_at": str(row.get("ran_at") or ""),
-            })
-    return running, items
+            rule = core.resolve_rule(info, {})
+            engine = str(rule.get("engine") or "http").strip().lower()
+            if engine in ("browserless", "playwright"):
+                outcome = core.playwright_sign(info, rule, timeout=120)
+                engine = "playwright"
+                if outcome is None:
+                    outcome = core.SignResult("failed", "当前环境没有可用的本机 Playwright")
+            else:
+                outcome = core.http_sign_auto(info, rule, timeout=30)
+                if outcome.status not in ("success", "already") and (
+                    outcome.challenge or rule.get("auto_fallback")
+                ):
+                    local = core.playwright_sign(info, rule, timeout=120)
+                    if local is not None and local.status in ("success", "already"):
+                        outcome = local
+                        engine = "playwright"
+                    elif local is not None and not outcome.challenge:
+                        outcome = local
+                        engine = "playwright"
+            status = str(getattr(outcome, "status", "failed") or "failed")
+            message = str(getattr(outcome, "message", "") or "")
+            return {
+                "site": name,
+                "site_id": str(site.get("id") or ""),
+                "status": status,
+                "message": message,
+                "engine": engine,
+                "ran_at": started_at,
+            }
+        except Exception as error:  # noqa: BLE001
+            return {
+                "site": name,
+                "site_id": str(site.get("id") or ""),
+                "status": "failed",
+                "message": f"签到异常：{error}",
+                "engine": engine,
+                "ran_at": started_at,
+            }
 
-
-# ---------------------------------------------------------------- 站点签到（无需 PT 插件）
-
-_SUBSTITUTES: Dict[str, Any] = {}
-
-def _impl_plugin() -> Any:
-    """本地构造一个 PTSiteSignIn 实例（固定给「站点签到」用），完全独立于 PT 插件是否安装。"""
-    inst = _SUBSTITUTES.get("ptsitesignin")
-    if inst is not None:
-        return inst
     try:
-        from app.plugins.ptsitesignin import PTSiteSignIn  # type: ignore
-    except Exception:  # noqa: BLE001
-        return None
-    try:
-        inst = PTSiteSignIn()
-        # 本地构造的签到实例没有插件配置；从 MoviePilot 系统配置里读 PTSiteSignIn 的配置（如有），否则用默认
-        cfg = {"enabled": True}
-        try:
-            import urllib.request as _u
-            import os as _os
-            from app.sdk.config import settings as _settings
-
-            _token = str(getattr(_settings, "API_TOKEN", "") or "")
-            _req = _u.Request("http://127.0.0.1:3000/api/v1/plugin/PTSiteSignIn", headers={"X-API-KEY": _token})
-            with _u.urlopen(_req, timeout=8) as _resp:
-                import json as _json
-
-                _body = _json.loads(_resp.read().decode("utf-8"))
-            _data = _body.get("data") if isinstance(_body, dict) else None
-            if isinstance(_data, dict):
-                cfg.update(_data)
-                cfg["enabled"] = True
-        except Exception:  # noqa: BLE001
-            pass
-        inst.init_plugin(cfg)
+        with ThreadPoolExecutor(max_workers=min(4, len(sites))) as pool:
+            return list(pool.map(run_one, sites))
     except Exception as error:  # noqa: BLE001
-        try:
-            from app.sdk.logging import logger
-
-            logger.warning(f"智能体授信：本地构造签到实例失败：{error}")
-        except Exception:  # noqa: BLE001
-            pass
-        return None
-    _SUBSTITUTES["ptsitesignin"] = inst
-    return inst
+        return [{
+            "site": "站点签到",
+            "status": "failed",
+            "message": f"执行失败：{error}",
+            "ran_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        }]
 
 
-def _latest_signin_rows(inst: Any) -> List[Dict[str, Any]]:
-    raw = None
-    for key in ("latest", "signin_results"):
-        try:
-            raw = inst.get_data(key)
-        except Exception:  # noqa: BLE001
-            raw = None
-        if isinstance(raw, list) and raw:
-            break
-    items: List[Dict[str, Any]] = []
-    if isinstance(raw, list):
-        for row in raw:
-            if not isinstance(row, dict):
-                continue
-            items.append({
-                "site": str(row.get("site") or ""),
-                "status": str(row.get("status") or ""),
-                "message": str(row.get("message") or row.get("login") or ""),
-                "ran_at": str(row.get("ran_at") or ""),
-            })
-    return items
-
-
-def signin_running_flag(inst: Any) -> bool:
-    lock = getattr(inst.__class__, "_run_lock", None)
-    try:
-        return bool(lock is not None and lock.locked())
-    except Exception:  # noqa: BLE001
-        return False
+def signin_running_flag(inst: Any = None) -> bool:
+    """返回是否有签到任务正在进行。"""
+    return _SIGNIN_LOCK.locked()
 
 
 def signin_read_result(inst: Any = None) -> Tuple[bool, List[Dict[str, Any]]]:
-    """读取签到结果：优先读已加载插件实例，否则读本地自建实例。"""
-    if inst is None:
-        inst = _impl_plugin()
-    if inst is None:
-        return False, []
-    return signin_running_flag(inst), _latest_signin_rows(inst)
+    """读取最近一次签到结果（无实例依赖，结果落本地 JSON 供重启后查看）。"""
+    return _SIGNIN_LOCK.locked(), _load_signin_latest()
 
 
 def signin_start(allow_retry: bool = False) -> Tuple[bool, str]:
-    """启动一次站点签到（后台线程执行）。返回 (started, message)。"""
-    inst = _impl_plugin()
-    if inst is None:
-        return False, "无法加载站点签到模块"
-    if signin_running_flag(inst):
+    """启动一次站点签到（后台线程执行，内置引擎自动签到所有启用站点）。"""
+    if not _SIGNIN_LOCK.acquire(blocking=False):
         return True, "running"
 
     def worker() -> None:
         try:
-            inst.run_sign_in(allow_retry)
-        except Exception as error:  # noqa: BLE001
+            items = _run_signin_all_sites()
+            _save_signin_latest(items)
             try:
                 from app.sdk.logging import logger
 
-                logger.error(f"智能体授信：触发站点签到失败：{error}")
+                ok = sum(1 for x in items if x.get("status") in ("success", "already"))
+                logger.info(f"微信直连网关版：站点签到完成，成功/已签到 {ok}/{len(items)}")
             except Exception:  # noqa: BLE001
                 pass
+        except Exception as error:  # noqa: BLE001
+            _save_signin_latest([{
+                "site": "站点签到",
+                "status": "failed",
+                "message": f"执行失败：{error}",
+                "ran_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            }])
+        finally:
+            _SIGNIN_LOCK.release()
 
-    threading.Thread(target=worker, name="AgentTrustSiteSignin", daemon=True).start()
+    try:
+        threading.Thread(target=worker, name="agenttrustgatewaySiteSignin", daemon=True).start()
+    except Exception as error:  # noqa: BLE001
+        _SIGNIN_LOCK.release()
+        return False, f"启动失败：{error}"
     return True, "started"

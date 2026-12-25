@@ -78,7 +78,7 @@ class AgentTrustGateway(_PluginBase):
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.1.0"
+    plugin_version = "1.2.0"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -561,53 +561,22 @@ class AgentTrustGateway(_PluginBase):
             )
         return {"success": True, "data": {"sites": rows}}
 
-    @staticmethod
-    def _signin_plugin() -> Optional[Any]:
-        """获取 PT 站点签到插件实例：优先已加载实例，其次本地自建的 PTSiteSignIn 实例。"""
-        try:
-            from app.application.plugin.runtime import get_plugin_manager
-
-            manager = get_plugin_manager()
-            for attr in ("running_plugins", "plugins"):
-                try:
-                    container = getattr(manager, attr, None) or {}
-                    inst = container.get("PTSiteSignIn") if isinstance(container, dict) else None
-                    if inst is not None and not isinstance(inst, type):
-                        return inst
-                except Exception:  # noqa: BLE001
-                    continue
-        except Exception as error:  # noqa: BLE001
-            logger.debug(f"微信直连网关版：获取签到插件失败：{error}")
-        return _selfservice._impl_plugin()
-
     def api_site_signin_start(self, payload: TokenPayload = Depends(verify_token)) -> Dict[str, Any]:
-        """触发一次 PT 站点签到（后台线程执行）。"""
+        """触发一次 PT 站点签到（后台线程执行，内置签到引擎覆盖全部启用站点）。"""
         if not self._is_admin(payload):
             return {"success": False, "message": "暂不可用"}
-        inst = self._signin_plugin()
-        if inst is None:
-            return {"success": False, "message": "无法加载站点签到模块"}
-        try:
-            if _selfservice.signin_running_flag(inst):
-                return {"success": True, "data": {"started": False, "running": True}}
-        except Exception:  # noqa: BLE001
-            pass
-
-        def worker() -> None:
-            try:
-                inst.run_sign_in(False)
-            except Exception as error:  # noqa: BLE001
-                logger.error(f"微信直连网关版：触发站点签到失败：{error}")
-
-        threading.Thread(target=worker, name="AgentTrustSiteSignIn", daemon=True).start()
+        started, message = _selfservice.signin_start(False)
+        if message == "running":
+            return {"success": True, "data": {"started": False, "running": True}}
+        if not started:
+            return {"success": False, "message": message or "无法启动站点签到"}
         return {"success": True, "data": {"started": True, "running": True}}
 
     def api_site_signin_result(self, payload: TokenPayload = Depends(verify_token)) -> Dict[str, Any]:
-        """返回签到插件的最近一次结果与运行状态。"""
+        """返回内置签到引擎最近一次结果与运行状态。"""
         if not self._is_admin(payload):
             return {"success": False, "message": "暂不可用"}
-        inst = self._signin_plugin()
-        running, items = _selfservice.signin_read_result(inst)
+        running, items = _selfservice.signin_read_result()
         return {"success": True, "data": {"running": running, "items": items}}
 
     def api_site_refresh_start(self, payload: TokenPayload = Depends(verify_token)) -> Dict[str, Any]:

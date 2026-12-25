@@ -8,7 +8,7 @@
 
 ## 2. 安装插件
 
-1. 插件市场索引 `https://github.com/chendouzi111/MoviePilot-Plugins` → 搜索「微信直连网关版」→ 安装 `AgentTrustGateway` 1.1.0。
+1. 插件市场索引 `https://github.com/chendouzi111/MoviePilot-Plugins` → 搜索「微信直连网关版」→ 安装 `AgentTrustGateway` 1.2.0。
 2. 或把本仓库 `https://github.com/chendouzi111/moviepilot-agenttrust-gateway` 加为市场源安装。
 3. 或本地安装：复制 `plugins.v3/agenttrustgateway/` 到 `/config/local-plugins/plugins.v3/`，合并 `package.v3.json` 后重载。
 
