@@ -32,7 +32,7 @@ plugins.v3/agenttrustgateway/
 ## 关键流程
 
 1. 直连小程序启动 → 登录 MoviePilot → 调本插件 `AgentTrustGateway` 的 `/check` 等接口。
-2. 启用 ESA 后，`AgentTrustGateway.EsaSync` 每 60 秒读取宿主 IPv6 文件：
+2. 启用 ESA 后，`AgentTrustGateway.EsaSync` 每 60 秒检查：优先容器内每 10 分钟测速站获取出口 IPv6，失败回退宿主 IPv6 文件；新地址需 ≥10 分钟稳定确认：
    - `esa.sync(ipv6, ddns_domain, origin_domain, origin_port)` → AAAA/CNAME/回源规则；
    - `esa.ensure_certificate(...)` → 申请/续签证书并保存 `cert.pem`、`meta.json`。
 3. 小程序访问 `https://origin_domain/api/v1/...` → ESA 边缘（HTTPS）→ 回源到 DDNS 域名:port → MoviePilot。

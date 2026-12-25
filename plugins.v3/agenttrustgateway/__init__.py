@@ -8,6 +8,7 @@
 """
 
 import html
+import ipaddress
 import json
 import os
 import re
@@ -78,7 +79,7 @@ class AgentTrustGateway(_PluginBase):
     # 插件图标
     plugin_icon = "agenttrust.png"
     # 插件版本
-    plugin_version = "1.2.0"
+    plugin_version = "1.3.0"
     # 插件标签
     plugin_label = "工具,微信,网关"
     # 插件作者
@@ -1657,19 +1658,107 @@ class AgentTrustGateway(_PluginBase):
             logger.error(f"微信直连网关版：注册后台服务失败：{error}")
         return services
 
+    _IPV6_PROBE_URL = "http://test6.ustc.edu.cn/results/result.php"
+    _IPV6_PROBE_INTERVAL = 600
+    _IPV6_STABLE_SECONDS = 600
+
+    @staticmethod
+    def _valid_global_ipv6(value: str) -> str:
+        """只接受公网可路由的单播 IPv6，拒绝 ULA/link-local/loopback 等地址。"""
+        text = str(value or "").strip()
+        if not text:
+            return ""
+        try:
+            addr = ipaddress.IPv6Address(text)
+        except Exception:
+            return ""
+        if not addr.is_global or addr.is_private or addr.is_loopback or addr.is_link_local or addr.is_multicast:
+            return ""
+        return str(addr)
+
     def _read_ipv6(self) -> str:
         try:
             with open(self._ipv6_file, "r") as f:
                 value = f.read().strip().splitlines()[0].strip()
         except Exception:
             return ""
-        try:
-            import ipaddress
+        return self._valid_global_ipv6(value)
 
-            ipaddress.IPv6Address(value)
-        except Exception:
-            return ""
-        return value
+    def _probe_public_ipv6(self) -> Tuple[str, str]:
+        """从测速站获取当前出口 IPv6（容器经 Docker IPv6 NAT 看到的宿主 IPv6）。"""
+        probe = self.get_data("ipv6_probe_state") or {}
+        if not isinstance(probe, dict):
+            probe = {}
+        now = time.time()
+        last = float(probe.get("last_probe") or 0)
+        if last and now - last < self._IPV6_PROBE_INTERVAL:
+            return self._valid_global_ipv6(probe.get("last_ip") or ""), str(probe.get("last_error") or "")
+        probe["last_probe"] = now
+        try:
+            request = urllib.request.Request(
+                self._IPV6_PROBE_URL,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; MoviePilot-AgentTrust/1.0)"},
+            )
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with opener.open(request, timeout=10) as response:  # noqa: S310
+                body = response.read(65536).decode("utf-8", "replace")
+            match = re.search(r"您的IP地址是\s*[:：]\s*([0-9a-fA-F:.]+)", body)
+            ipv6 = self._valid_global_ipv6(match.group(1).strip(".") if match else "")
+            if not ipv6:
+                raise RuntimeError("测速站未返回有效 IPv6")
+            probe["last_ip"] = ipv6
+            probe["last_error"] = ""
+            self.save_data("ipv6_probe_state", probe)
+            return ipv6, ""
+        except Exception as error:  # noqa: BLE001
+            probe["last_ip"] = ""
+            probe["last_error"] = str(error)[:200]
+            self.save_data("ipv6_probe_state", probe)
+            return "", str(error)
+
+    def _detect_ipv6(self, state: Optional[Dict[str, Any]] = None, now: Optional[float] = None) -> Tuple[str, str, str]:
+        """双通道获取 IPv6（测速站优先、宿主机文件回退），并做稳定性确认。"""
+        now = float(now or time.time())
+        state = state if isinstance(state, dict) else (self.get_data("esa_state") or {})
+        probe = self.get_data("ipv6_probe_state") or {}
+        if not isinstance(probe, dict):
+            probe = {}
+        confirmed = self._valid_global_ipv6(probe.get("confirmed") or state.get("ipv6") or "")
+        ip, err = self._probe_public_ipv6()
+        candidate, source, note = "", "", ""
+        if ip:
+            candidate, source = ip, "speedtest"
+        else:
+            file_ip = self._read_ipv6()
+            if file_ip:
+                candidate, source, note = file_ip, "file", ("测速站失败，使用宿主文件：" + err) if err else ""
+            else:
+                note = ("测速站失败且宿主 IPv6 文件不可用：" + err) if err else "未获取到 IPv6"
+        if not candidate:
+            probe.update({"confirmed": confirmed, "last_source": "none"})
+            self.save_data("ipv6_probe_state", probe)
+            return confirmed, "none", note
+        if not confirmed:
+            probe.update({"confirmed": candidate, "pending_ipv6": "", "pending_since": 0, "last_source": source})
+            self.save_data("ipv6_probe_state", probe)
+            return candidate, source, note
+        if candidate == confirmed:
+            probe.update({"confirmed": confirmed, "pending_ipv6": "", "pending_since": 0, "last_source": source})
+            self.save_data("ipv6_probe_state", probe)
+            return confirmed, source, note
+        pending = self._valid_global_ipv6(probe.get("pending_ipv6") or "")
+        since = float(probe.get("pending_since") or 0)
+        if pending == candidate and since > 0:
+            if now - since >= self._IPV6_STABLE_SECONDS:
+                probe.update({"confirmed": candidate, "pending_ipv6": "", "pending_since": 0, "last_source": source})
+                self.save_data("ipv6_probe_state", probe)
+                return candidate, source, ((note + "；") if note else "") + "新 IPv6 已稳定确认"
+            probe.update({"confirmed": confirmed, "last_source": source})
+            self.save_data("ipv6_probe_state", probe)
+            return confirmed, source, ((note + "；") if note else "") + f"新 IPv6 {candidate} 待稳定确认（已观察 {int(now - since)} 秒）"
+        probe.update({"confirmed": confirmed, "pending_ipv6": candidate, "pending_since": now, "last_source": source})
+        self.save_data("ipv6_probe_state", probe)
+        return confirmed, source, ((note + "；") if note else "") + f"发现新 IPv6 {candidate}，等待下一次低频确认"
 
     def _cert_domains(self) -> List[str]:
         """返回需要申请免费证书的域名（回源访问域名 + DDNS 域名，去重）。"""
@@ -1865,17 +1954,22 @@ class AgentTrustGateway(_PluginBase):
             logger.error(f"微信直连网关版：卸载清理证书检查失败：{error}")
 
     def esa_sync_tick(self) -> None:
-        """定时读取宿主 IPv6 文件，自动更新 ESA 记录/回源规则，并申请或续签免费证书。"""
+        """定时双通道获取 IPv6（测速站 10 分钟一次、宿主文件回退），确认稳定后同步 ESA。"""
         if not (self._enabled and self._esa_enabled and self._aliyun_ak and self._aliyun_sk and (self._ddns_domain or self._origin_domain)):
             return
         state = self.get_data("esa_state") or {}
+        if not isinstance(state, dict):
+            state = {}
         now = time.time()
         if now - float(state.get("last_attempt") or 0) < 20:
             return
-        ipv6 = self._read_ipv6()
+        ipv6, source, note = self._detect_ipv6(state, now)
         if not ipv6:
-            if state.get("error") != "等待宿主 IPv6 文件":
-                self.save_data("esa_state", {"error": "等待宿主 IPv6 文件", "last_attempt": now})
+            error_text = note or "未获取到 IPv6"
+            if state.get("error") != error_text:
+                new_state = dict(state)
+                new_state.update({"error": error_text, "last_attempt": now})
+                self.save_data("esa_state", new_state)
             return
         try:
             from .esa_sync import AliyunESA
@@ -1889,14 +1983,16 @@ class AgentTrustGateway(_PluginBase):
             )
             if need_sync:
                 result = esa.sync(ipv6, self._ddns_domain, self._origin_domain or self._ddns_domain, self._origin_port)
-                result.update({"ok": True, "last_ok": now, "last_attempt": now, "error": ""})
+                result.update({"ok": True, "last_ok": now, "last_attempt": now, "error": "", "ipv6_source": source, "detect_note": note})
                 self.save_data("esa_state", result)
                 site_id = str(result.get("site_id") or site_id)
-                logger.info(f"微信直连网关版：ESA 同步完成 {result}")
+                logger.info(f"微信直连网关版：ESA 同步完成（来源 {source}）{result}")
             if self._ssl_auto_enabled and site_id:
                 self._auto_certificate_tick(esa, site_id, now)
         except Exception as error:  # noqa: BLE001
-            self.save_data("esa_state", {"ok": False, "ipv6": ipv6, "last_attempt": now, "error": str(error)})
+            err_state = dict(state)
+            err_state.update({"ok": False, "ipv6": ipv6, "last_attempt": now, "error": str(error), "ipv6_source": source})
+            self.save_data("esa_state", err_state)
             logger.warning(f"微信直连网关版：ESA 同步失败：{error}")
 
 
@@ -2105,7 +2201,7 @@ class AgentTrustGateway(_PluginBase):
                         field("ddns_domain", "DDNS 域名", "nas.example.com"),
                         field("origin_domain", "回源/小程序访问域名", "mp.example.com"),
                         field("origin_port", "回源端口", "3000", hint="MoviePilot 对外端口，默认 3000"),
-                        field("ipv6_file", "宿主 IPv6 文件", "/config/relay-allinone-host-ipv6.txt"),
+                        field("ipv6_file", "宿主 IPv6 文件（回退）", "/config/relay-allinone-host-ipv6.txt", "text", "优先容器内每 10 分钟从测速站获取当前出口 IPv6；测速站失败时才读取此文件"),
                         field("ssl_renew_days", "证书提前续签天数", "30", "number", "证书到期前多少天自动申请续签（1-90，建议 30）"),
                         {
                             "component": "VCol",
@@ -2127,7 +2223,7 @@ class AgentTrustGateway(_PluginBase):
                     "props": {
                         "type": "info",
                         "variant": "tonal",
-                        "text": "ESA 自动配置：保存阿里云 AccessKey ID/Secret、DDNS 域名和回源域名后，插件会自动维护 AAAA 解析、CNAME 接入所需的阿里云 DNS CNAME 与回源规则，并自动申请免费 SSL 证书。证书公钥保存到本地 /config/agenttrust-gateway/certs，私钥由阿里云 ESA 托管；插件卸载时会自动删除本地证书。",
+                        "text": "ESA 自动配置：保存阿里云 AccessKey ID/Secret、DDNS 域名和回源域名后，插件会自动维护 AAAA 解析、CNAME 接入所需的阿里云 DNS CNAME 与回源规则，并自动申请免费 SSL 证书。IPv6 采用双通道：优先容器内每 10 分钟从测速站获取当前出口 IPv6，失败时回退宿主 IPv6 文件；新地址需连续两次观察一致（≥10 分钟）才切换，过滤临时地址轮换。证书公钥保存到本地 /config/agenttrust-gateway/certs，私钥由阿里云 ESA 托管；插件卸载时会自动删除本地证书。",
                     },
                 })
         return form, defaults
